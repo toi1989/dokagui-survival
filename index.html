@@ -31,6 +31,7 @@
   * {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
     user-select: none;
   }
 
@@ -48,6 +49,7 @@
   #app {
     width: 100%;
     max-width: 440px;
+    height: 100vh;
     height: 100dvh;
     margin: 0 auto;
     background: var(--bg);
@@ -203,4 +205,2463 @@
     color: var(--ink);
     border: 2.5px solid var(--ink);
     box-shadow: var(--shadow-sm);
-  
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 11.5px;
+    font-weight: 900;
+    margin: 0 0 5px;
+  }
+  .title-tagline { margin: 0; font-size: 12.5px; font-weight: 900; color: var(--muted); }
+
+  .title-hero {
+    flex: 1 1 145px;
+    min-height: 145px;
+    max-height: 205px;
+    background: #F6EED9;
+    border: 3px solid var(--ink);
+    box-shadow: var(--shadow);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+  }
+  .title-hero svg { width: 100%; height: 100%; display: block; }
+  .hero-bob { animation: bob 2.2s ease-in-out infinite; transform-origin: center; }
+  .hero-steam { animation: steamFloat 1.8s ease-in-out infinite; }
+
+  .fav-section {
+    background: var(--card);
+    border: var(--border);
+    box-shadow: var(--shadow-sm);
+    border-radius: 14px;
+    padding: 9px 10px 10px;
+    flex: 0 0 auto;
+  }
+  .fav-label { font-size: 11.5px; font-weight: 900; color: var(--muted); margin: 0 0 7px; text-align: center; }
+  .fav-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .fav-btn {
+    background: var(--bg);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 999px;
+    padding: 7px 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 900;
+  }
+  .fav-btn.selected { background: var(--yellow); transform: translateY(-1px); }
+  .fav-btn:active { transform: translateY(2px); box-shadow: none; }
+
+  .title-actions { display: flex; flex-direction: column; gap: 8px; flex: 0 0 auto; }
+  .title-sub-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  /* 2. あそびかた画面 */
+  .howto-screen {
+    padding: calc(12px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
+    justify-content: flex-start;
+    gap: 12px;
+    overflow-y: auto;
+  }
+  .howto-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 0 0 auto;
+  }
+  .howto-title { font-size: 24px; font-weight: 900; margin: 0; text-shadow: 2.5px 2.5px 0 var(--yellow); }
+  .howto-cards { display: flex; flex-direction: column; gap: 12px; flex: 0 0 auto; }
+  .howto-card {
+    background: var(--card);
+    border: var(--border);
+    box-shadow: var(--shadow-sm);
+    border-radius: 14px;
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .howto-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: var(--yellow);
+    border: 2.5px solid var(--ink);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+  .howto-body h3 { margin: 0 0 3px; font-size: 14px; font-weight: 900; }
+  .howto-body p { margin: 0; font-size: 11.8px; font-weight: 700; color: var(--muted); line-height: 1.45; }
+
+  /* 3. プレイ画面（上：絵 → 中：3ゲージ＆クセ → 下：3枚カード） */
+  .play-topbar {
+    background: var(--yellow);
+    border-bottom: var(--border);
+    padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+  .age-cluster { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
+  .age-big { font-size: 22px; font-weight: 900; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .age-big.centurion { color: var(--red-deep); text-shadow: 2px 2px 0 #FFFFFF; }
+  .season-badge {
+    background: var(--card);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: 2px 7px;
+    font-size: 10px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  .topbar-btns { display: flex; gap: 4px; flex-shrink: 0; }
+
+  .play-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+    gap: 10px;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .stage-card {
+    flex: 1 1 auto;
+    min-height: 185px;
+    width: 100%;
+    border: var(--border);
+    box-shadow: var(--shadow);
+    border-radius: 15px;
+    overflow: hidden;
+    background: #F6EED9;
+    display: flex;
+    flex-direction: column;
+  }
+  .stage-canvas-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    background: #F6EED9;
+  }
+  .stage-svg { width: 100%; height: 100%; display: block; }
+  .char-nameplate {
+    position: absolute;
+    bottom: 6px;
+    right: 7px;
+    background: #FFFFFF;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: 1.5px 8px;
+    font-size: 10px;
+    font-weight: 900;
+    z-index: 2;
+  }
+  .stage-caption {
+    flex: 0 0 auto;
+    border-top: 2px solid var(--ink);
+    background: #FFFFFF;
+    color: var(--ink);
+    padding: 6px 10px;
+    font-size: 11.5px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .stage-caption.taboo { background: #FFE5E8; }
+  .stage-caption.cheat { background: #FFF4CC; }
+  .stage-caption.reaper { background: #EFE6FF; }
+  .stage-caption.god { background: #FEF08A; }
+
+  .speech-tag {
+    font-size: 10px;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 6px;
+    border: 2px solid var(--ink);
+    background: var(--yellow);
+    color: var(--ink);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .speech-tag.taboo { background: var(--red); color: #FFFFFF; }
+  .speech-tag.cheat { background: var(--orange); color: #FFFFFF; }
+  .speech-tag.reaper { background: var(--purple); color: #FFFFFF; }
+
+  .gauges {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+  .gauge-card {
+    background: var(--card);
+    border: var(--border);
+    box-shadow: var(--shadow-sm);
+    border-radius: 11px;
+    padding: 5px 7px;
+    position: relative;
+  }
+  .gauge-card.danger {
+    background: #FFE5E8;
+    border-color: var(--red-deep);
+    animation: dangerPulse 0.35s infinite;
+  }
+  .gauge-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9.8px;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+  .gauge-val { font-size: 11px; font-weight: 900; }
+  .bar-track {
+    width: 100%;
+    height: 8px;
+    background: #EAEAEA;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; transition: width 0.25s ease; }
+
+  .float-pop {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    background: #FFFFFF;
+    color: var(--ink);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 20;
+    animation: floatDelta 1.1s ease forwards;
+  }
+  .float-pop.good { background: #D1FAE5; color: #065F46; }
+  .float-pop.bad { background: #FFE4E6; color: #9F1239; }
+
+  .status-subpanel {
+    flex: 0 0 auto;
+    background: var(--bg-sub);
+    border: var(--border);
+    border-radius: 11px;
+    padding: 5px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .quirk-strip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .quirk-strip::-webkit-scrollbar { display: none; }
+  .quirk-empty { font-size: 10.5px; font-weight: 900; color: var(--muted); white-space: nowrap; }
+  .log-ticker {
+    font-size: 10.5px;
+    font-weight: 900;
+    color: var(--muted);
+    border-top: 1.5px dashed rgba(34, 34, 34, 0.22);
+    padding-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .trait-pill {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    background: #FFFFFF;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .trait-pill.blue { background: #D6ECFF; color: #0B4F8C; }
+  .trait-pill.red { background: #FFD6DB; color: #A61423; }
+  .trait-pill.buff { background: var(--mint); color: var(--ink); }
+  .trait-pill.cheat { background: var(--yellow); color: var(--ink); }
+  .trait-pill.tol { background: #E2E8F0; color: #1E293B; }
+
+  /* メシカード3枚 */
+  .cards-stack {
+    flex: 0 0 auto;
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .food-card {
+    width: 100%;
+    background: var(--card);
+    border: var(--border);
+    box-shadow: var(--shadow-sm);
+    border-radius: 13px;
+    padding: 8px 10px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    font-family: inherit;
+    transition: transform 0.1s;
+  }
+  .food-card:active { transform: translateY(2.5px) scale(0.985); box-shadow: none; }
+  .food-card.cat-A { background: #FFF5F6; }
+  .food-card.cat-B { background: #FFF8EB; }
+  .food-card.cat-C { background: #F0F9FF; }
+  .food-card.cat-D { background: #F0FDF4; }
+
+  .food-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+  }
+  .food-info { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .food-name {
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .food-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+
+  /* MECE 5軸カラータグ */
+  .ftag {
+    font-size: 9.8px;
+    font-weight: 900;
+    padding: 1.5px 6px;
+    border-radius: 6px;
+    border: 1.8px solid var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5px;
+  }
+  .ftag.stress-down { background: #D1FAE5; border-color: #059669; color: #065F46; }
+  .ftag.stress-up   { background: #E5E7EB; border-color: #6B7280; color: #374151; }
+  .ftag.stomach     { background: #FFEDD5; border-color: #EA580C; color: #9A3412; }
+  .ftag.vessel-good { background: #E0F2FE; border-color: #0284C7; color: #075985; }
+  .ftag.vessel-bad  { background: #FFE4E6; border-color: #E11D48; color: #9F1239; }
+  .ftag.brain       { background: #EDE9FE; border-color: #7C3AED; color: #5B21B6; }
+  .ftag.warp        { background: var(--yellow); border-color: #111111; color: #111111; }
+  .bolt-svg { width: 10px; height: 10px; fill: #111111; flex-shrink: 0; }
+
+  /* オーバーレイ・モーダル群 */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(34, 34, 34, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 14px;
+  }
+  .overlay.active { display: flex; }
+
+  .modal {
+    width: 100%;
+    max-width: 400px;
+    background: var(--bg);
+    border: 4px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    border-radius: 18px;
+    padding: 15px;
+    max-height: 88dvh;
+    overflow-y: auto;
+  }
+
+  .result-overlay { background: rgba(34, 34, 34, 0.56); cursor: pointer; }
+  .result-card {
+    width: 100%;
+    max-width: 370px;
+    background: var(--bg);
+    border: 4.5px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    border-radius: 20px;
+    padding: 16px 15px;
+    text-align: center;
+  }
+  .res-title { font-size: 22px; font-weight: 900; color: var(--red-deep); text-shadow: 2px 2px 0 var(--yellow); margin: 0 0 6px; }
+  .res-sub { font-size: 12.8px; font-weight: 900; line-height: 1.5; margin-bottom: 11px; }
+  .res-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-bottom: 10px; }
+  .res-pill {
+    font-size: 11px;
+    font-weight: 900;
+    padding: 3.5px 8px;
+    border-radius: 9px;
+    border: 2px solid var(--ink);
+    background: #FFFFFF;
+    color: var(--ink);
+  }
+  .res-pill.good { background: #D1FAE5; color: #065F46; }
+  .res-pill.bad { background: #FFE4E6; color: #9F1239; }
+  .res-pill.mult { background: var(--yellow); color: var(--ink); }
+  .skill-pop {
+    background: var(--blue);
+    color: #FFFFFF;
+    border: 2.5px solid var(--ink);
+    border-radius: 10px;
+    padding: 7px 10px;
+    margin-bottom: 8px;
+    font-size: 11.5px;
+    font-weight: 900;
+    text-align: left;
+  }
+  .skill-pop.red { background: var(--red-deep); }
+  .tap-hint { font-size: 11px; font-weight: 900; color: var(--muted); margin-top: 6px; }
+
+  /* フルスクリーン「ドカ食いワープ」 */
+  .warp-overlay { background: #FFF4CC; overflow: hidden; cursor: pointer; z-index: 65; }
+  .warp-speedlines {
+    position: absolute; top: 50%; left: 50%;
+    width: 170vmax; height: 170vmax;
+    background: repeating-conic-gradient(from 0deg, rgba(255,255,255,0.7) 0deg 6deg, transparent 6deg 18deg);
+    animation: speedSpin 2.4s linear infinite;
+    pointer-events: none;
+  }
+  .warp-ring {
+    position: absolute; top: 50%; left: 50%;
+    width: 65vmax; height: 65vmax;
+    border-radius: 50%;
+    border: 18px solid var(--rc);
+    pointer-events: none;
+    animation: tunnelZoom 1.2s linear infinite;
+    animation-delay: var(--rd);
+  }
+  .warp-cal-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+  .cal-leaf {
+    position: absolute; top: 50%; left: 50%;
+    width: 42px; height: 48px;
+    background: #FFFFFF; border: 2.5px solid var(--ink); border-radius: 6px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 13px;
+    animation: calFly 1.1s ease-out infinite;
+    animation-delay: var(--cd);
+  }
+  .cal-leaf::before {
+    content: ''; width: 100%; height: 9px;
+    background: var(--red); border-bottom: 2px solid var(--ink);
+    position: absolute; top: 0; left: 0; border-radius: 3px 3px 0 0;
+  }
+  .warp-stage {
+    position: relative; z-index: 5;
+    width: 100%; max-width: 380px;
+    background: rgba(255, 253, 242, 0.96);
+    border: 5px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
+    border-radius: 24px; padding: 15px 14px; text-align: center;
+  }
+  .warp-title { font-size: 24px; font-weight: 900; color: var(--red-deep); text-shadow: 2.5px 2.5px 0 var(--yellow); margin: 0 0 6px; }
+  .warp-visual-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 6px 0 8px; }
+  .warp-clock-svg { width: 54px; height: 54px; flex-shrink: 0; }
+  .clock-hand-fast { transform-origin: 30px 30px; animation: clockFast 0.25s linear infinite; }
+  .clock-hand-mid  { transform-origin: 30px 30px; animation: clockFast 0.9s linear infinite; }
+  .warp-char-wrap { width: 90px; height: 90px; animation: charWarpSpin 1.1s linear infinite; }
+  .warp-season-cycle { font-size: 28px; width: 54px; text-align: center; }
+  .warp-age-roll { font-size: 50px; font-weight: 900; line-height: 1; color: var(--ink); text-shadow: 4px 4px 0 var(--yellow); margin: 4px 0 6px; }
+  .warp-age-roll.landed { animation: landBounce 0.35s ease; color: var(--red-deep); }
+  .warp-delta-badge {
+    display: inline-block; background: var(--red-deep); color: #FFFFFF;
+    border: 3px solid var(--ink); box-shadow: var(--shadow-sm);
+    border-radius: 999px; padding: 3px 14px; font-size: 14.5px; font-weight: 900; margin-bottom: 9px;
+  }
+  .warp-flavor {
+    font-size: 12px; font-weight: 900; background: var(--bg-sub);
+    border: 2.5px solid var(--ink); border-radius: 12px; padding: 8px 10px; margin-bottom: 9px; line-height: 1.45;
+  }
+
+  /* 虚無の朝 */
+  .void-overlay { background: #CBD5E1; z-index: 65; }
+  .void-card {
+    width: 100%; max-width: 380px;
+    background: #F1F5F9; border: 4px solid #334155; box-shadow: 6px 6px 0 #334155;
+    border-radius: 16px; padding: 15px; color: #1E293B;
+  }
+  .void-time { font-size: 12px; font-weight: 900; color: #64748B; margin-bottom: 9px; }
+  .urashima-box {
+    background: #FFE5E8; border: 2.5px solid var(--red-deep);
+    border-radius: 12px; padding: 10px 12px; margin: 11px 0 13px;
+    font-size: 12.5px; font-weight: 900; color: #9B1C26; line-height: 1.5;
+  }
+  .urashima-box.lucky { background: #D1FAE5; border-color: #059669; color: #065F46; }
+
+  /* 履歴スライドドロワー */
+  .drawer-overlay { justify-content: flex-end; padding: 0; }
+  .drawer {
+    width: 86%; max-width: 330px; height: 100vh; height: 100dvh;
+    background: var(--bg); border-left: 4px solid var(--ink);
+    padding: 15px; display: flex; flex-direction: column; gap: 10px;
+  }
+
+  /* 死亡診断書 */
+  .cert {
+    background: #FAF7EE; border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+    border-radius: 16px; padding: 15px; margin-bottom: 12px;
+  }
+  .cert-head {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 3px double var(--ink); padding-bottom: 7px; margin-bottom: 9px;
+  }
+  .cert-title { font-size: 21px; font-weight: 900; letter-spacing: 0.12em; }
+  .cert-stamp { border: 2.5px solid var(--red-deep); color: var(--red-deep); font-size: 10px; font-weight: 900; padding: 2px 6px; transform: rotate(-6deg); }
+  .cert-row { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1.5px dashed #C7BEAB; font-size: 12.5px; }
+  .cert-lbl { color: var(--muted); font-weight: 700; }
+  .cert-val { font-weight: 900; text-align: right; }
+  .identity-box {
+    margin-top: 10px; padding: 10px;
+    border: 3px solid var(--ink); border-radius: 12px; background: #FFFFFF; text-align: center;
+  }
+  .identity-box.god { background: var(--yellow); border-color: #B45309; }
+
+  /* 6タブ図鑑 */
+  .tab-row-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-bottom: 8px; }
+  .tab-btn {
+    padding: 6px 2px; font-size: 10px; font-weight: 900;
+    border: 2px solid var(--ink); border-radius: 7px; background: #FFFFFF; color: var(--ink);
+    cursor: pointer; font-family: inherit;
+  }
+  .tab-btn.active { background: var(--yellow); }
+  .codex-filter-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 7px; }
+  .filter-btn {
+    padding: 4px 2px; font-size: 9.5px; font-weight: 900;
+    border: 2px solid var(--ink); border-radius: 6px; background: var(--bg-sub); color: var(--ink);
+    cursor: pointer; font-family: inherit;
+  }
+  .filter-btn.active { background: var(--red); color: #FFFFFF; }
+  .codex-counter { font-size: 11px; font-weight: 900; color: var(--muted); margin-bottom: 7px; text-align: right; }
+  .scroll-list { flex: 1; max-height: 50dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .list-item { background: #FFFFFF; border: 2px solid var(--ink); border-radius: 10px; padding: 7px 9px; font-size: 11.8px; line-height: 1.4; }
+  .list-item.locked { background: #EAE4D3; color: var(--muted); border-style: dashed; }
+  .list-item.god { background: #FFF4CC; border-color: #D97706; }
+
+  .toast {
+    position: fixed; top: 56px; left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    background: var(--ink); color: var(--yellow);
+    border: 2.5px solid var(--yellow); border-radius: 999px;
+    padding: 6px 14px; font-size: 11.5px; font-weight: 900;
+    opacity: 0; pointer-events: none; transition: opacity 0.18s, transform 0.18s;
+    z-index: 95; max-width: 90vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* 広告差し込み枠（未挿入時は完全非表示） */
+  .ad-slot {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 10px;
+    flex: 0 0 auto;
+  }
+  .ad-slot.has-ad {
+    display: flex;
+  }
+  .ad-label {
+    font-size: 9px;
+    font-weight: 900;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 3px;
+  }
+  .ad-inner {
+    width: 100%;
+    max-width: 320px;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* プライバシーポリシー */
+  .privacy-link-wrap {
+    text-align: center;
+    margin-top: 4px;
+    flex: 0 0 auto;
+  }
+  .privacy-link {
+    background: none;
+    border: none;
+    padding: 4px 8px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .policy-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .policy-body h4 {
+    margin: 0 0 3px;
+    font-size: 13px;
+    font-weight: 900;
+  }
+  .policy-body p {
+    margin: 0;
+    color: var(--muted);
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- 1. タイトル画面 -->
+  <section id="screen-title" class="screen title-screen active">
+    <div class="title-top-row">
+      <button type="button" class="btn-icon mute-btn">🔊</button>
+    </div>
+    <div class="title-header">
+      <h1 class="title-logo">ドカ食い<span>気絶</span><br>サバイバル</h1>
+      <p class="title-sub">〜気絶ワープで100歳をめざせ！〜</p>
+      <p class="title-tagline">食って、飛んで、生き延びろ。</p>
+    </div>
+    <div class="title-hero">
+      <svg id="titleHeroSvg" viewBox="0 0 460 240" preserveAspectRatio="xMidYMid slice"></svg>
+    </div>
+    <div class="fav-section">
+      <div class="fav-label">大好物をえらぶ</div>
+      <div class="fav-grid" id="favGrid"></div>
+    </div>
+    <div class="title-actions">
+      <button type="button" class="btn-primary" id="btnTitleStart">はじめる</button>
+      <div class="title-sub-row">
+        <button type="button" class="btn-secondary" id="btnOpenHowto">❓ あそびかた</button>
+        <button type="button" class="btn-secondary" id="btnOpenCodexTitle">📖 図鑑</button>
+      </div>
+    </div>
+    <div class="ad-slot has-ad" id="ad-slot-title">
+      <span class="ad-label">PR</span>
+      <div class="ad-inner">
+        <!-- admax -->
+        <script src="https://adm.shinobi.jp/s/0fd955d1d107ae2d821038143fa34c09"></script>
+        <!-- admax -->
+      </div>
+    </div>
+    <div class="privacy-link-wrap">
+      <button type="button" class="privacy-link" id="btnOpenPrivacy">プライバシーポリシー</button>
+    </div>
+  </section>
+
+  <!-- 2. あそびかた画面 -->
+  <section id="screen-howto" class="screen howto-screen">
+    <div class="howto-header">
+      <h2 class="howto-title">あそびかた</h2>
+      <button type="button" class="btn-icon mute-btn">🔊</button>
+    </div>
+    <div class="howto-cards">
+      <div class="howto-card">
+        <div class="howto-icon">🍚</div>
+        <div class="howto-body">
+          <h3>1. メシを選んで生き延びろ</h3>
+          <p>イライラ100%・血管ヤバ度100%・胃袋キャパ0でゲームオーバー。全168種のメシを使い分けよう！</p>
+        </div>
+      </div>
+      <div class="howto-card">
+        <div class="howto-icon">⚡</div>
+        <div class="howto-body">
+          <h3>2. 気絶ワープで一気に歳をとれ</h3>
+          <p>ドカ食い気絶すると時空が飛んで何年もワープ！目指せ100歳、そして人間卒業のその先へ！</p>
+        </div>
+      </div>
+      <div class="howto-card">
+        <div class="howto-icon">🧠</div>
+        <div class="howto-body">
+          <h3>3. 連続気絶はキケン！</h3>
+          <p>同じように気絶し続けると脳が慣れて飛距離が落ち、そのまま永眠しやすくなる。ケアや味変でリセットしよう！</p>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;flex:0 0 auto;">
+      <button type="button" class="btn-primary" id="btnHowtoStart">22歳からスタート！</button>
+      <button type="button" class="btn-secondary" id="btnHowtoBack" style="display:none;">タイトルへ戻る</button>
+    </div>
+  </section>
+
+  <!-- 3. プレイ画面 -->
+  <section id="screen-play" class="screen">
+    <header class="play-topbar">
+      <div class="age-cluster">
+        <span class="age-big" id="hudAge">22歳</span>
+        <span class="season-badge" id="hudSeason">1ターン・春</span>
+      </div>
+      <div class="topbar-btns">
+        <button type="button" class="btn-icon" id="btnOpenHistory">履歴</button>
+        <button type="button" class="btn-icon" id="btnOpenCodexPlay">図鑑</button>
+        <button type="button" class="btn-icon mute-btn">🔊</button>
+      </div>
+    </header>
+
+    <div class="play-body">
+      <div class="stage-card">
+        <div class="stage-canvas-wrap">
+          <svg id="stageSvg" class="stage-svg" viewBox="0 0 460 240" preserveAspectRatio="xMidYMax meet"></svg>
+          <div class="char-nameplate" id="charNameplate">限界OL</div>
+        </div>
+        <div class="stage-caption" id="stageSpeech">
+          <span id="speechText">今日も1日が終わった。腹が減った。</span>
+          <span class="speech-tag" id="speechTag">日常</span>
+        </div>
+      </div>
+
+      <div class="gauges">
+        <div class="gauge-card" id="boxStress">
+          <div class="gauge-head"><span>💢 イライラ</span><span class="gauge-val" id="valStress">20%</span></div>
+          <div class="bar-track"><div class="bar-fill" id="barStress" style="width:20%;background:var(--orange);"></div></div>
+        </div>
+        <div class="gauge-card" id="boxStomach">
+          <div class="gauge-head"><span>🫃 胃袋キャパ</span><span class="gauge-val" id="valStomach">80</span></div>
+          <div class="bar-track"><div class="bar-fill" id="barStomach" style="width:50%;background:var(--mint);"></div></div>
+        </div>
+        <div class="gauge-card" id="boxVessel">
+          <div class="gauge-head"><span>🩸 血管ヤバ度</span><span class="gauge-val" id="valVessel">0%</span></div>
+          <div class="bar-track"><div class="bar-fill" id="barVessel" style="width:0%;background:var(--red-deep);"></div></div>
+        </div>
+      </div>
+
+      <div class="status-subpanel">
+        <div class="quirk-strip" id="pillRow"></div>
+        <div class="log-ticker" id="logTicker">今日も平和な六畳一間。</div>
+      </div>
+
+      <div class="cards-stack" id="cardsStack"></div>
+    </div>
+  </section>
+
+  <!-- モーダル：結果ポップアップ -->
+  <div class="overlay result-overlay" id="modalResult">
+    <div class="result-card">
+      <div class="res-title" id="resTitle">完食!!</div>
+      <div class="res-sub" id="resSub"></div>
+      <div class="res-pills" id="resPills"></div>
+      <div id="resSkills"></div>
+      <div class="tap-hint">▼ 画面をタップして次へ ▼</div>
+    </div>
+  </div>
+
+  <!-- モーダル：ライフイベント -->
+  <div class="overlay" id="modalEvent">
+    <div class="modal">
+      <div style="font-size:17px;font-weight:900;color:var(--purple);margin-bottom:8px;" id="evTitle">イベント</div>
+      <div style="font-size:13px;font-weight:900;line-height:1.55;margin-bottom:15px;" id="evDesc"></div>
+      <div id="evButtons" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- モーダル：もう1品いく！ -->
+  <div class="overlay" id="modalExtra">
+    <div class="modal" style="background:#FFF0F3;">
+      <div style="font-size:12px;font-weight:900;color:var(--red-deep);margin-bottom:4px;">😈 もう1品いく！</div>
+      <div style="font-size:19px;font-weight:900;line-height:1.4;margin-bottom:10px;" id="extraQuote"></div>
+      <div style="background:#FFFFFF;border:2.5px solid var(--ink);border-radius:11px;padding:10px;font-size:12px;font-weight:900;margin-bottom:14px;" id="extraInfo"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
+        <button type="button" class="btn-secondary" id="btnExtraNo">ここで止める</button>
+        <button type="button" class="btn-primary" id="btnExtraYes" style="font-size:16px;padding:10px;">いく！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- モーダル：フルスクリーン「ドカ食いワープ」 -->
+  <div class="overlay warp-overlay" id="modalWarp">
+    <div class="warp-speedlines"></div>
+    <div class="warp-ring" style="--rc:#FF9FF3;--rd:0s;"></div>
+    <div class="warp-ring" style="--rc:#FFD93D;--rd:0.3s;"></div>
+    <div class="warp-ring" style="--rc:#74B9FF;--rd:0.6s;"></div>
+    <div class="warp-ring" style="--rc:#6BCB77;--rd:0.9s;"></div>
+    <div class="warp-cal-layer" id="warpCalLayer"></div>
+    <div class="warp-stage">
+      <div class="warp-title">ドカ食いワープ!!</div>
+      <div class="warp-visual-row">
+        <svg class="warp-clock-svg" viewBox="0 0 60 60">
+          <circle cx="30" cy="30" r="26" fill="#FFFFFF" stroke="#222222" stroke-width="3.5"/>
+          <line class="clock-hand-mid" x1="30" y1="30" x2="30" y2="14" stroke="#222222" stroke-width="3.5" stroke-linecap="round"/>
+          <line class="clock-hand-fast" x1="30" y1="30" x2="44" y2="30" stroke="#E84545" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="30" cy="30" r="3.5" fill="#222222"/>
+        </svg>
+        <div class="warp-char-wrap">
+          <svg id="warpCharSvg" viewBox="260 80 130 165" style="width:100%;height:100%;"></svg>
+        </div>
+        <div class="warp-season-cycle" id="warpSeasonCycle">🌸</div>
+      </div>
+      <div class="warp-age-roll" id="warpAgeRoll">22歳</div>
+      <div class="warp-delta-badge" id="warpDeltaBadge">+5年 ワープ!!</div>
+      <div class="warp-flavor" id="warpFlavor"></div>
+      <div class="res-pills" id="warpPills"></div>
+      <div id="warpSkills"></div>
+      <div class="tap-hint" id="warpTapHint">▼ タップでスキップ ▼</div>
+    </div>
+  </div>
+
+  <!-- モーダル：虚無の朝 -->
+  <div class="overlay void-overlay" id="modalVoid">
+    <div class="void-card">
+      <div class="void-time" id="voidTime">虚無の朝 08:04</div>
+      <svg id="voidSvg" class="stage-svg" viewBox="0 0 460 220" style="height:150px;border:2.5px solid #334155;border-radius:10px;background:#DFE4EA;"></svg>
+      <div class="urashima-box" id="urashimaBox"></div>
+      <button type="button" class="btn-secondary" id="btnCloseVoid" style="background:#334155;color:#FFFFFF;">現実へ戻る</button>
+    </div>
+  </div>
+
+  <!-- モーダル：死亡診断書 -->
+  <div class="overlay" id="modalGameOver" style="z-index:70;">
+    <div class="modal">
+      <div class="cert">
+        <div class="cert-head">
+          <div class="cert-title">死亡診断書</div>
+          <div class="cert-stamp">受理</div>
+        </div>
+        <div class="cert-row"><span class="cert-lbl">享年</span><span class="cert-val" id="goAge">40歳</span></div>
+        <div class="cert-row"><span class="cert-lbl">死因</span><span class="cert-val" id="goCause">血管破裂</span></div>
+        <div class="cert-row"><span class="cert-lbl">食べたメシ数</span><span class="cert-val" id="goMeals">0食</span></div>
+        <div class="cert-row"><span class="cert-lbl">気絶回数</span><span class="cert-val" id="goFaints">0回</span></div>
+        <div class="identity-box" id="goIdentityBox">
+          <div style="font-size:11px;font-weight:900;color:var(--muted);">個体の正体</div>
+          <div style="font-size:19px;font-weight:900;margin-top:3px;" id="goIdentity">並の社畜</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="btn-primary" id="btnRetry">もう一回やる</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="btn-secondary" id="btnShareCopy">📋 戦績コピー</button>
+          <button type="button" class="btn-secondary" id="btnGoTitle">タイトルへ</button>
+        </div>
+      </div>
+      <div class="ad-slot" id="ad-slot-result">
+        <span class="ad-label">PR</span>
+        <div class="ad-inner">
+          <!-- ▼ 2枠目を出す場合は忍者AdMaxで別枠を作成し、ここへ貼り付け ▼ -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- モーダル：履歴ドロワー -->
+  <div class="overlay drawer-overlay" id="modalHistory">
+    <div class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:16px;font-weight:900;">📜 履歴</span>
+        <button type="button" class="btn-icon" id="btnCloseHistoryX">✕</button>
+      </div>
+      <div class="scroll-list" id="historyList" style="max-height:none;"></div>
+      <button type="button" class="btn-secondary" id="btnCloseHistory">閉じる</button>
+    </div>
+  </div>
+
+  <!-- モーダル：6タブ図鑑 -->
+  <div class="overlay" id="modalCodex">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:16px;font-weight:900;">📖 図鑑</span>
+        <button type="button" class="btn-icon" id="btnCloseCodexX">✕</button>
+      </div>
+      <div class="tab-row-6" id="codexTabs">
+        <button type="button" class="tab-btn active" data-tab="cards">メシ</button>
+        <button type="button" class="tab-btn" data-tab="chars">キャラ</button>
+        <button type="button" class="tab-btn" data-tab="evo">進化</button>
+        <button type="button" class="tab-btn" data-tab="skills">クセ</button>
+        <button type="button" class="tab-btn" data-tab="buffs">バフ</button>
+        <button type="button" class="tab-btn" data-tab="causes">死因</button>
+      </div>
+      <div class="codex-filter-row" id="codexFilterRow">
+        <button type="button" class="filter-btn active" data-flt="all">すべて</button>
+        <button type="button" class="filter-btn" data-flt="A">重ワープ</button>
+        <button type="button" class="filter-btn" data-flt="B">味変</button>
+        <button type="button" class="filter-btn" data-flt="C">仕込み</button>
+        <button type="button" class="filter-btn" data-flt="D">ケア</button>
+      </div>
+      <div class="codex-counter" id="codexCounter">発見 0 / 168</div>
+      <div class="scroll-list" id="codexList"></div>
+      <button type="button" class="btn-secondary" id="btnCloseCodex">閉じる</button>
+    </div>
+  </div>
+
+  <!-- モーダル：プライバシーポリシー -->
+  <div class="overlay" id="modalPrivacy" style="z-index:80;">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="font-size:16px;font-weight:900;">プライバシーポリシー</span>
+        <button type="button" class="btn-icon" id="btnClosePrivacyX">✕</button>
+      </div>
+      <div class="policy-body">
+        <div>
+          <h4>1. 広告の配信について</h4>
+          <p>当サイトでは、第三者配信の広告サービス（忍者AdMax、Google AdSense等）を利用する場合があります。広告配信事業者は、ユーザーの興味に応じた広告を表示するためにCookie（クッキー）を使用することがあります。Cookieを無効にする設定は、お使いのブラウザから変更できます。</p>
+        </div>
+        <div>
+          <h4>2. ローカルストレージの利用について</h4>
+          <p>図鑑の記録や初回チュートリアルの表示状態を保存するため、ブラウザのローカルストレージ（localStorage）を使用しています。これらのデータは端末内にのみ保存され、個人を特定する情報を外部へ収集・送信することはありません。</p>
+        </div>
+        <div>
+          <h4>3. 免責事項</h4>
+          <p>本ゲームはフィクション・ジョーク作品です。作中の演出や数値は娯楽を目的としたものであり、医学的・栄養学的な正確性を保証するものではありません。</p>
+        </div>
+      </div>
+      <button type="button" class="btn-secondary" id="btnClosePrivacy">閉じる</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const $ = id => document.getElementById(id);
+  const SAVE_KEY = 'dokagui_survival_v5';
+
+  function loadSave() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && typeof p === 'object') {
+          return {
+            seenTutorial: Boolean(p.seenTutorial),
+            plays: Number(p.plays) || 0,
+            bestAge: Number(p.bestAge) || 22,
+            cards: Array.isArray(p.cards) ? p.cards : [],
+            chars: Array.isArray(p.chars) ? p.chars : [],
+            evo: Array.isArray(p.evo) ? p.evo : ['22'],
+            skills: Array.isArray(p.skills) ? p.skills : [],
+            buffs: Array.isArray(p.buffs) ? p.buffs : [],
+            causes: Array.isArray(p.causes) ? p.causes : []
+          };
+        }
+      }
+    } catch (e) {}
+    return {
+      seenTutorial: false, plays: 0, bestAge: 22,
+      cards: [], chars: [], evo: ['22'], skills: [], buffs: [], causes: []
+    };
+  }
+  function saveStore(data) {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+  function unlockCodex(key, val) {
+    const sv = loadSave();
+    if (!Array.isArray(sv[key])) sv[key] = [];
+    if (!sv[key].includes(val)) { sv[key].push(val); saveStore(sv); }
+  }
+
+  function showToast(msg) {
+    const el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('show'), 2000);
+  }
+
+  function fallbackCopy(text, okMsg) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(okMsg || 'コピーしました！');
+    } catch (e) {
+      showToast('コピーに失敗しました');
+    }
+    document.body.removeChild(ta);
+  }
+
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(
+        () => showToast(okMsg || 'コピーしました！'),
+        () => fallbackCopy(text, okMsg)
+      );
+      return;
+    }
+    fallbackCopy(text, okMsg);
+  }
+
+  function shakeApp() {
+    const app = $('app');
+    if (!app) return;
+    app.classList.remove('shake');
+    void app.offsetWidth;
+    app.classList.add('shake');
+  }
+
+  const AUDIO = {
+    ctx: null, muted: false, bgmMode: 'none', bgmTimer: null, step: 0,
+    init() {
+      try {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      } catch (e) {}
+    },
+    tone(freq, dur, type, vol, endFreq) {
+      if (this.muted) return;
+      this.init();
+      if (!this.ctx) return;
+      try {
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type || 'triangle';
+        osc.frequency.setValueAtTime(freq, t);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+        gain.gain.setValueAtTime(vol || 0.08, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur);
+      } catch (e) {}
+    },
+    setBGM(mode) {
+      if (this.bgmMode === mode && this.bgmTimer) return;
+      this.stopBGM();
+      this.bgmMode = mode;
+      if (this.muted || mode === 'none') return;
+      this.init();
+      this.step = 0;
+      const normalMel  = [523, 0, 659, 587, 523, 0, 392, 0, 440, 523, 587, 0, 659, 0, 587, 0];
+      const normalBass = [131, 0, 196, 0, 131, 0, 196, 0, 175, 0, 131, 0, 196, 0, 147, 0];
+      const pinchMel   = [440, 466, 440, 0, 523, 466, 440, 0, 392, 440, 466, 523, 587, 0, 466, 0];
+      const pinchBass  = [110, 110, 147, 110, 117, 117, 147, 117, 98, 98, 131, 98, 110, 131, 147, 110];
+      const feverArp   = [523, 659, 784, 1046, 587, 740, 880, 1175, 659, 784, 988, 1319, 784, 988, 1175, 1568];
+      const feverBass  = [131, 0, 196, 0, 147, 0, 220, 0, 165, 0, 247, 0, 196, 0, 262, 0];
+      const ms = mode === 'fever' ? 97 : mode === 'pinch' ? 227 : 268;
+      const tick = () => {
+        if (this.muted || this.bgmMode !== mode) return;
+        const i = this.step % 16;
+        if (mode === 'normal') {
+          if (normalMel[i])  this.tone(normalMel[i],  0.14, 'square', 0.02);
+          if (normalBass[i]) this.tone(normalBass[i], 0.18, 'triangle', 0.04);
+        } else if (mode === 'pinch') {
+          if (pinchMel[i])   this.tone(pinchMel[i],   0.12, 'square', 0.024);
+          if (pinchBass[i])  this.tone(pinchBass[i],  0.14, 'triangle', 0.045);
+        } else if (mode === 'fever') {
+          this.tone(feverArp[i], 0.08, 'square', 0.028);
+          if (feverBass[i])  this.tone(feverBass[i],  0.10, 'triangle', 0.045);
+        }
+        this.step++;
+      };
+      tick();
+      this.bgmTimer = setInterval(tick, ms);
+    },
+    stopBGM() { if (this.bgmTimer) { clearInterval(this.bgmTimer); this.bgmTimer = null; } },
+    pop() { this.tone(480, 0.06, 'sine', 0.11, 780); },
+    eat() { this.tone(260, 0.06, 'square', 0.07, 160); setTimeout(() => this.tone(330, 0.06, 'square', 0.07, 210), 70); },
+    piron() { this.tone(987, 0.08, 'sine', 0.11); setTimeout(() => this.tone(1480, 0.16, 'sine', 0.11), 85); },
+    devil() { this.tone(175, 0.14, 'sawtooth', 0.08, 110); setTimeout(() => this.tone(140, 0.18, 'sawtooth', 0.08, 88), 110); },
+    warpSweep() { this.tone(220, 0.95, 'triangle', 0.10, 1320); },
+    flipTick() { this.tone(780 + Math.random() * 240, 0.03, 'square', 0.04, 420); },
+    boom() { this.tone(150, 0.28, 'triangle', 0.16, 48); this.tone(523, 0.18, 'sine', 0.10, 1046); },
+    chiin() { this.tone(1046, 0.55, 'sine', 0.09, 1020); },
+    gameover() { [349, 329, 311, 293].forEach((f, i) => setTimeout(() => this.tone(f, i === 3 ? 0.45 : 0.15, 'sawtooth', 0.08), i * 160)); }
+  };
+
+  const SEASONS = ['春', '夏', '秋', '冬'];
+  const SEASON_ICONS = ['🌸', '🌻', '🍁', '❄️'];
+
+  const FAVORITES = [
+    { id: 'ramen', name: 'ラーメン', icon: '🍜' },
+    { id: 'don',   name: '丼ぶり',   icon: '🍚' },
+    { id: 'curry', name: 'カレー',   icon: '🍛' },
+    { id: 'sweet', name: '甘いもの', icon: '🍰' }
+  ];
+
+  const CHARACTERS = [
+    { id: 'ol',         name: '限界OL',           body: 'slim',  shirt: '#E0F2FE', hair: '#3B2F2F', style: 'bun',   glasses: true },
+    { id: 'hoodie',     name: '猫背パーカー',     body: 'slim',  shirt: '#6BCB77', hair: '#1F2937', style: 'messy' },
+    { id: 'jock',       name: '熱血ジャージ',     body: 'broad', shirt: '#FF6B6B', hair: '#1E1B18', style: 'spiky', band: true },
+    { id: 'knit',       name: 'のほほんニット',   body: 'slim',  shirt: '#C4B5FD', hair: '#5C4033', style: 'bob' },
+    { id: 'freelance',  name: '深夜フリーランス', body: 'broad', shirt: '#FFD93D', hair: '#2B2623', style: 'short', headphones: true },
+    { id: 'clerk',      name: '省エネ事務員',     body: 'slim',  shirt: '#E2E8F0', hair: '#1E293B', style: 'part',  glasses: true, tie: true }
+  ];
+
+  const EVOLUTIONS = [
+    { id: '22',  minAge: 22,  name: '22歳：若者',   desc: 'すべての始まり。無限の可能性を秘めた胃袋。' },
+    { id: '45',  minAge: 45,  name: '45歳：中堅',   desc: '目元に疲れ線と白髪メッシュが出始める。' },
+    { id: '65',  minAge: 65,  name: '65歳：シニア', desc: '白髪としわが増え、胃袋の縮小が加速する。' },
+    { id: '100', minAge: 100, name: '100歳：仙人',  desc: '長寿オーラが発光。部屋に死神が出現する。' },
+    { id: '150', minAge: 150, name: '150歳：黄金化',desc: '人間卒業。全身が黄金に輝き額に第三の目が開く。' },
+    { id: '200', minAge: 200, name: '200歳：概念化',desc: '肉体を捨て、発光する幾何学精霊へと昇華。' },
+    { id: '300', minAge: 300, name: '300歳：宇宙化',desc: '星屑のシルエットと宙に浮く箸だけの存在。' }
+  ];
+
+  const RANKS = [
+    { lv: 1, rate: 18, stomach: 68, dmgMult: 1.15, warpMult: 0.9,  deathMult: 1.1, names: ['ガラスの胃袋', '虚弱社畜'] },
+    { lv: 2, rate: 36, stomach: 80, dmgMult: 1.0,  warpMult: 1.0,  deathMult: 1.0, names: ['並の社畜', '普通の現代人'] },
+    { lv: 3, rate: 24, stomach: 92, dmgMult: 0.92, warpMult: 1.12, deathMult: 0.92,names: ['タフな大食い', '鋼鉄の食道'] },
+    { lv: 4, rate: 13, stomach: 105,dmgMult: 0.85, warpMult: 1.25, deathMult: 0.82,names: ['底なし胃袋', '背脂の申し子'] },
+    { lv: 5, rate: 6,  stomach: 120,dmgMult: 0.75, warpMult: 1.4,  deathMult: 0.7, names: ['暴食の覇者', '血糖値の魔術師'] },
+    { lv: 6, rate: 2.5,stomach: 138,dmgMult: 0.65, warpMult: 1.6,  deathMult: 0.55,names: ['伝説のドカ食い王'] },
+    { lv: 7, rate: 0.5,stomach: 160,dmgMult: -0.2, warpMult: 2.0,  deathMult: 0,   names: ['食物神'] }
+  ];
+
+  const SKILLS = [
+    { id: 'night_king',   name: '深夜の帝王',       type: 'blue', desc: '深夜の血管ダメ半減＆ワープ×1.3' },
+    { id: 'fat_coat',     name: '背脂コーティング', type: 'blue', desc: '35%で血管ダメージを無効化' },
+    { id: 'pain_bug',     name: '痛覚バグ',         type: 'blue', desc: '血管ダメを受けるとイライラ-16%' },
+    { id: 'grow_stomach', name: '育つ胃袋',         type: 'blue', desc: '気絶するたびに胃袋キャパ×1.25' },
+    { id: 'cabagin',      name: '胃薬ソムリエ',     type: 'blue', desc: '仕込み倍率がさらに+0.5' },
+    { id: 'garlic_aura',  name: 'ニンニク結界',     type: 'blue', desc: '対人ストレスイベントを回避' },
+    { id: 'hikikomori',   name: '引きこもり宅配王', type: 'blue', desc: '宅配系ワープ×1.5＆運動イベ回避' },
+    { id: 'high_mind',    name: '意識高い系',       type: 'blue', desc: '毎ターン血管-8%。ただし膝故障リスク' },
+    { id: 'herbivore',    name: '草食化',           type: 'red',  desc: '毎ターンの胃袋キャパ自然減+4' },
+    { id: 'rebound',      name: 'リバウンド体質',   type: 'red',  desc: '毎ターンの自然イライラ+14%' }
+  ];
+
+  const BUFFS_CODEX = [
+    { id: 'prepMult',        name: '💊 仕込み倍率UP',   desc: '次の暴食ワープ倍率が跳ね上がる。' },
+    { id: 'vesselHalfNext',  name: '🛡️ 次血管半減',     desc: '次の暴食で受ける血管ダメージを半減。' },
+    { id: 'stomachGuardNext',name: '🍍 次胃袋負担無効', desc: '次の暴食での胃袋マイナスとキャパ負けを無効化。' },
+    { id: 'shieldNext',      name: '⚡ 永眠ガード',     desc: '次の気絶ワープで永眠しなくなる。' },
+    { id: 'fatBoostNext',    name: '🧈 脂ブースト',     desc: '次の脂系ワープ倍率が×1.5になる。' },
+    { id: 'cheatDayNext',    name: '😈 ご褒美チャンス', desc: '次のターンがご褒美モード（×2.5）になる。' }
+  ];
+
+  const ALL_CAUSES = [
+    '背脂と塩分の蓄積で血管破裂',
+    'もう1品の追い打ちで血管破裂',
+    'イライラが限界を突破し発狂',
+    '胃袋キャパが枯渇して衰弱',
+    '至高のドカ食い気絶から起きず永眠',
+    '死神の前で気絶できず連行された'
+  ];
+
+  const EXTRA_OPTIONS = [
+    { text: '「替え玉＋背脂マシ、いっちゃう？」', mult: 1.5, vessel: 16, kind: 'fat' },
+    { text: '「追いニンニク＆マヨビーム追加する？」', mult: 1.4, vessel: 14, kind: 'garlic' },
+    { text: '「〆の激辛デスソースかける？」', mult: 1.6, vessel: 18, kind: 'spicy' },
+    { text: '「深夜の追いスイーツも頼んじゃう？」', mult: 1.45, vessel: 15, kind: 'sweet' }
+  ];
+
+  const URASHIMA_LIST = [
+    { id: 'u1', title: '📱 通知が999件たまっていた', desc: '見なかったことにした。少しイライラ。', stress: 12, vessel: 0 },
+    { id: 'u2', title: '💸 冷蔵庫の食材が化石化', desc: '謎の生命体が誕生していた。', stress: 15, vessel: 4 },
+    { id: 'u3', title: '📺 推しグループが解散していた', desc: '時が経ちすぎた…虚無感が襲う。', stress: 22, vessel: 0, flag: 'divorceBoost' },
+    { id: 'u4', title: '🏢 会社がいつの間にか消滅', desc: 'もう出社しなくていい！ちょっと嬉しい。', stress: -8, vessel: 0, lucky: true, flag: 'fired' },
+    { id: 'u5', title: '☀️ 奇跡のスッキリ目覚め', desc: 'なぜか血流がサラサラになった気がする！', stress: -10, vessel: -10, lucky: true },
+    { id: 'u6', title: '📦 置き配の段ボールが山積み', desc: '玄関が開かない。', stress: 10, vessel: 0 }
+  ];
+  const URASHIMA_TOILET = { id: 'ut', title: '🔥 激辛の代償・トイレ籠城', desc: 'お尻が燃えている…血管にも響いた。', stress: 18, vessel: 10 };
+
+  const BAL = {
+    WARP_SCALE: 0.74,
+    HEAVY_VESSEL_MULT: 1.35,
+    AGE_STOMACH_RATE: 0.65,
+    SENIOR_STOMACH_LOSS: 4
+  };
+
+  function calcVesselDmg(card, rank, vesselHalfNext, hasNightKing, hasFatCoat, isNight) {
+    if (rank.lv === 7) return { dmg: Math.round(card.vessel * rank.dmgMult), coated: false, halved: false };
+    let dmg = card.vessel * rank.dmgMult;
+    if (card.cat === 'A' && dmg > 0) dmg *= BAL.HEAVY_VESSEL_MULT;
+    let halved = false, coated = false;
+    if (vesselHalfNext && dmg > 0) { dmg *= 0.5; halved = true; }
+    if (hasNightKing && isNight && dmg > 0) dmg *= 0.5;
+    if (hasFatCoat && dmg > 0 && Math.random() < 0.35) { dmg = 0; coated = true; }
+    return { dmg: Math.round(dmg), coated, halved };
+  }
+
+  function calcAgeStomachLoss(warpYears, newAge, isGod) {
+    if (isGod) return 0;
+    return Math.max(1, Math.round(warpYears * BAL.AGE_STOMACH_RATE) + (newAge >= 55 ? BAL.SENIOR_STOMACH_LOSS : 0));
+  }
+
+  const ARCH_RAW = [
+    ['a_seabura','背脂爆弾','A','ramen','fat',6,-55,-6,22,72,{},[['🍜','背脂マシマシラーメン'],['🍜','ギトギト豚骨醤油'],['🍜','背脂チャッチャ特盛'],['🍜','液状ラード混ぜそば']]],
+    ['a_carb','炭水化物爆弾','A','don','fat',6,-50,-8,20,76,{},[['🍚','メガ盛りカツ丼'],['🍚','ギガ牛丼ツユダク'],['🍛','2kgカツカレー'],['🍜','ラーメンライス＆餃子']]],
+    ['a_night','深夜の背徳','A','ramen','fat',5,-60,-5,19,68,{},[['🍕','深夜のLサイズピザ'],['🍔','トリプルチーズバーガー'],['🍗','深夜の唐揚げ1kg'],['🍜','午前3時のカップ麺2個']]],
+    ['a_mayo','マヨチーズ溺死','A','don','fat',6,-52,-6,23,74,{},[['🧀','チーズタッカルビ爆盛'],['🍚','マヨネーズ1本ぶっかけ丼'],['🍝','カルボナーラ大盛チーズ増'],['🥪','背徳の揚げチーズトースト']]],
+    ['a_fried','揚げ物マウンテン','A','don','fat',5,-48,-7,21,75,{},[['🍤','メガ天丼タレ多め'],['🍗','ファミチキ5個一気食い'],['🍟','メガポテトL×3'],['🍖','ジャンボメンチカツ定食']]],
+    ['a_sweet','甘味ドカ食い','A','sweet','sweet',5,-65,-4,18,65,{},[['🍰','ホールケーキ直食い'],['🥞','ホイップ山盛りパンケーキ'],['🍨','業務用バニラアイス2L'],['🍩','ミスド12個ボックス完食']]],
+    ['a_yakiniku','焼肉食べ放題','A','don','fat',7,-58,-8,24,82,{},[['🥩','カルビ10人前と大ライス'],['🥩','ホルモン脂身オンリー'],['🍖','サムギョプサル爆食い'],['🥩','深夜の1人焼肉90分']]],
+    ['a_jiro','二郎系マシマシ','A','ramen','garlic',7,-62,-9,25,84,{},[['🍜','全マシマシ豚ダブル'],['🍜','汁なしニンニクアブラ'],['🍜','極太ワシワシ麺500g'],['🍜','味玉豚マシ背脂別皿']]],
+    ['a_delivery','置き配コンボ','A','don','delivery',5,-54,-5,19,66,{},[['🛵','ウーバー爆買い3袋'],['🍕','宅配ピザ＆ポテト＆コーラ'],['🍗','ケンタッキーバーレル完食'],['🍔','マックポテナゲ特大セット']]],
+    ['a_sake','酒＋〆ラーメン','A','ramen','fat',6,-60,-7,22,70,{sleepRiskAdd:0.08},[['🍺','ストゼロ2本＋〆ラーメン'],['🍶','熱燗＋こってり味噌拉麺'],['🍻','生中5杯＋背脂チャーハン'],['🥃','ハイボール＋深夜の油そば']]],
+    ['a_buffet','バイキング暴走','A','don','fat',6,-50,-10,21,80,{},[['🍽️','ホテルビュッフェ茶色縛り'],['🍣','回転寿司30皿チャレンジ'],['🍛','カレー食べ放題ナン4枚'],['🥟','餃子の王将フルコース']]],
+    ['a_conveni','コンビニ豪遊','A','sweet','fat',4,-48,-4,17,60,{},[['🏪','弁当2個＋カップ麺＋スイーツ'],['🍙','爆弾おにぎり4個＋唐揚げ棒'],['🍝','大盛ペペロン＋アメリカンドッグ'],['🍰','新作スイーツ全種買い']]],
+    ['a_curry','ドロドロ濃厚カレー','A','curry','fat',6,-54,-6,21,74,{},[['🍛','ココイチ1000gチーズ増'],['🍛','金沢黒カレー全部のせ'],['🍛','バターチキンカレーナン3枚'],['🍛','深夜のレトルトカレー3袋']]],
+    ['a_chuka','町中華フルコンボ','A','ramen','fat',6,-52,-7,20,76,{},[['🥟','チャーハン＋ラーメン＋餃子'],['🍜','あんかけ焼きそば特盛'],['🍖','回鍋肉＆麻婆豆腐＆大飯'],['🍤','エビマヨ＆油淋鶏メガ定食']]],
+    ['a_pan','菓子パン暴食','A','sweet','sweet',4,-50,-5,18,62,{},[['🥐','メロンパン4個＋牛乳1L'],['🍞','揚げパン＆カレーパン祭'],['🥖','練乳フランス3本一気'],['🍩','オールドファッション6個']]],
+    ['a_pot','背徳の闇鍋','A','don','fat',7,-64,-8,24,78,{},[['🍲','モツ鍋〆ラーメン＆雑炊'],['🍲','バター1箱ぶち込み鍋'],['🍲','背脂ニンニクちゃんこ'],['🍲','チーズフォンデュ揚げ物祭']]],
+
+    ['b_garlic','ニンニク覚醒','B','ramen','garlic',4,-35,8,13,55,{resetBrain:true},[['🧄','ニンニクぶち込み丼'],['🥟','生ニンニク丸揚げ＆餃子'],['🍝','ニンニク1玉ペペロンチーノ'],['🍜','焦がしニンニク黒マー油麺']]],
+    ['b_spicy','激辛デスソース','B','curry','spicy',4,-55,-3,15,58,{resetBrain:true,spicyRisk:true},[['🌶️','激辛デスソース麺'],['🍛','10辛マグマカレー'],['🍲','地獄の麻辣湯'],['🍗','ハバネロチキン10本']]],
+    ['b_sour','お酢ドバドバ','B','ramen','safe',3,-32,4,8,48,{resetBrain:true},[['🍜','お酢1周半サンラータン麺'],['🥟','酢コショウ餃子3人前'],['🍜','黒酢あんかけ麺'],['🥗','さっぱり冷やし中華大盛']]],
+    ['b_yatai','屋台ガチャメシ','B','don','fat',4,-40,-4,14,56,{randomWild:true},[['🐙','屋台のたこ焼き24個'],['🍜','お祭り焼きそば大盛'],['🌭','チーズハットグ3本'],['🍢','屋台のおでん＆フランク']]],
+    ['b_cospa','コスパ暴走','B','don','fat',4,-38,6,14,60,{fatBoostNext:true},[['🍝','サイゼリヤ3000円豪遊'],['🍚','松屋並盛2杯＋生卵'],['🍜','日高屋チャーハンW餃子'],['🍔','バーガーキングワッパー2個']]],
+    ['b_sweet_salty','甘じょっぱ無限','B','sweet','sweet',4,-46,-3,14,55,{prepMult:1.3},[['🍟','ポテト＆シェイク交互食い'],['🧇','チキン＆ワッフルメープル'],['🥨','塩キャラメルポップコーン特大'],['🍕','はちみつチーズピザ']]],
+    ['b_seafood','海鮮ドカ食い','B','don','safe',4,-42,5,9,58,{resetBrain:true},[['🍣','特上ちらし寿司メガ盛'],['🐟','サーモンいくら爆盛り丼'],['🍤','特大エビフライ4本定食'],['🦪','カキフライ山盛り定食']]],
+    ['b_noodle','替え玉無限ループ','B','ramen','fat',4,-40,7,13,56,{prepMult:1.35},[['🍜','博多豚骨替え玉5回'],['🍜','つけ麺特盛1kgチャレンジ'],['🍜','讃岐うどん大3玉＋天ぷら'],['🍜','わんこそば100杯']]],
+
+    ['c_med','胃薬をキメる','C','ramen','med',0,-8,6,-12,0,{resetBrain:true,prepMult:1.5},[['💊','胃薬をキメる'],['💊','キャベジン＆白湯'],['💊','漢方胃腸薬フルセット'],['💊','食前の太田胃散']]],
+    ['c_ukon','ウコン＆黒烏龍','C','don','med',0,-5,4,-14,0,{vesselHalfNext:true,resetBrain:true},[['🧋','黒烏龍茶2L一気飲み'],['🧪','ウコンの力スーパー'],['🍵','特茶＆難消化性デキストリン'],['🍋','強炭酸レモン水1.5L']]],
+    ['c_enzyme','消化酵素ブースト','C','sweet','med',0,-10,10,-6,0,{stomachGuardNext:true},[['🍍','生パイナップル丸ごと'],['🥝','キウイ＆ヨーグルト山盛'],['🫚','大根おろし＆生姜たっぷり'],['🥭','パパイヤ酵素スムージー']]],
+    ['c_caffeine','カフェイン覚醒','C','sweet','med',0,-15,0,4,0,{shieldNext:true,resetBrain:true},[['⚡','エナドリ2本キメる'],['☕','エスプレッソトリプル'],['🍵','濃い抹茶ラテ特大'],['⚡','眠眠打破＆ブラック珈琲']]],
+    ['c_train','胃袋トレーニング','C','don','safe',0,8,24,-4,0,{},[['🥬','キャベツ千切り1玉'],['💧','水2L早飲みトレ'],['🍲','こんにゃく麺1kg'],['🥒','もやし炒め山盛り']]],
+    ['c_fast','プチ断食の仕込み','C','ramen','safe',0,18,12,-10,0,{prepMult:1.8,resetBrain:true},[['⏳','16時間プチ断食'],['🥤','酵素ドリンクだけで耐える'],['💧','1日水だけで過ごす'],['🍎','リンゴ1個で空腹を極める']]],
+    ['c_cheat','チートデイ宣言','C','sweet','med',0,-18,8,0,0,{cheatTrigger:true},[['📅','カレンダーにチートデイ記入'],['📱','大食い動画を見て予習'],['📝','食べたいメシリスト作成'],['🛒','深夜のスーパー下見']]],
+    ['c_soup_prep','ベジファースト仕込','C','curry','safe',0,4,14,-10,0,{vesselHalfNext:true},[['🥗','特大サラダ先食い'],['🍲','具だくさん豚汁先食い'],['🥦','ブロッコリー1株完食'],['🍅','トマトジュース＆サラダ']]],
+    ['c_walk','腹ごなしウォーキング','C','don','safe',0,-12,16,-12,0,{warpBonusNext:2},[['🚶','深夜の1時間ウォーキング'],['🚲','隣町までチャリ爆走'],['🧘','食前の謎ストレッチ'],['🏃','軽く3kmジョギング']]],
+
+    ['d_sayu','白湯＆サラダチキン','D','don','safe',0,10,6,-24,0,{resetBrain:true},[['🥗','白湯＆サラダチキン'],['🍗','蒸し鶏とブロッコリー'],['🥣','おかゆと梅干し'],['🐟','焼き鮭と玄米ごはん']]],
+    ['d_aojiru','青汁デトックス','D','sweet','safe',0,14,4,-28,0,{resetBrain:true},[['🥬','激マズ青汁原液'],['🥤','ケール＆セロリスムージー'],['🍵','ドクダミ茶ポット1杯'],['🍋','デトックスウォーター2L']]],
+    ['d_soup','温かい汁物','D','ramen','safe',0,-20,16,-12,0,{resetBrain:true},[['🍢','おでん大根＆たまご'],['🍲','具だくさん味噌汁'],['🥣','たまご雑炊やさしい味'],['🍲','湯豆腐ポン酢たっぷり']]],
+    ['d_sauna','銭湯＆サウナ','D','ramen','safe',0,-34,8,-16,0,{resetBrain:true},[['♨️','銭湯＆サウナ3セット'],['🛁','半身浴1時間＆水分補給'],['💆','足つぼマッサージ60分'],['🧖','岩盤浴で滝汗デトックス']]],
+    ['d_sleep','泥のように寝る','D','sweet','safe',0,-38,6,-14,0,{resetBrain:true},[['🛌','スマホを切って12時間睡眠'],['😴','昼寝3時間コース'],['🌙','21時就寝の健康生活'],['🎧','ASMR聴きながら爆睡']]],
+    ['d_conveni_lite','コンビニ軽食','D','don','safe',0,-14,10,-14,0,{resetBrain:true},[['🍙','鮭おにぎり＆味噌汁'],['🥪','たまごサンド＆お茶'],['🍜','春雨スープ＆サラダ'],['🥚','ゆで卵2個＆豆乳']]],
+    ['d_fruit','フルーツビタミン','D','sweet','safe',0,-24,6,-16,0,{resetBrain:true},[['🍓','旬のフルーツ盛り合わせ'],['🍊','みかん5個こたつ食い'],['🍌','バナナ＆はちみつヨーグルト'],['🍇','シャインマスカット贅沢食い']]],
+    ['d_soba','さっぱり蕎麦','D','ramen','safe',0,-16,12,-18,0,{resetBrain:true},[['🥢','ざるそば大盛＆そば湯'],['🥢','冷やしとろろ蕎麦'],['🥢','わかめ蕎麦やさしい出汁'],['🥢','十割そば塩でいただく']]],
+    ['d_tea','カフェで一息','D','sweet','safe',0,-32,4,-12,0,{resetBrain:true},[['☕','純喫茶のブレンド珈琲'],['🍵','和菓子と熱い緑茶'],['🫖','ハーブティーで深呼吸'],['🧋','ほうじ茶ラテ甘さ控えめ']]]
+  ];
+
+  const ALL_CARDS = [];
+  const CARDS_BY_CAT = { A: [], B: [], C: [], D: [] };
+  const ARCH_LABEL_MAP = {};
+
+  function buildTags(arch) {
+    const [key, label, cat, fav, kind, warp, stress, stomach, vessel, req, ex] = arch;
+    const tags = [];
+    if (stress <= -45) tags.push({ t: 'イライラ爆減', c: 'stress-down' });
+    else if (stress <= -15) tags.push({ t: 'イライラ減', c: 'stress-down' });
+    else if (stress >= 8) tags.push({ t: 'イライラ微増', c: 'stress-up' });
+
+    if (stomach >= 14) tags.push({ t: '胃袋大UP', c: 'stomach' });
+    else if (stomach >= 5) tags.push({ t: '胃袋UP', c: 'stomach' });
+    else if (stomach <= -6) tags.push({ t: '胃袋負担', c: 'stomach' });
+
+    if (vessel <= -18) tags.push({ t: '血管大ケア', c: 'vessel-good' });
+    else if (vessel <= -8) tags.push({ t: '血管ケア', c: 'vessel-good' });
+    else if (vessel >= 20) tags.push({ t: '血管ヤバい', c: 'vessel-bad' });
+
+    if (ex.prepMult) tags.push({ t: '次ワープ強化', c: 'brain' });
+    else if (ex.vesselHalfNext) tags.push({ t: '次血管半減', c: 'brain' });
+    else if (ex.stomachGuardNext) tags.push({ t: '胃袋負担無効', c: 'brain' });
+    else if (ex.shieldNext) tags.push({ t: '永眠ガード', c: 'brain' });
+    else if (ex.cheatTrigger) tags.push({ t: '次ご褒美', c: 'brain' });
+    else if (ex.resetBrain) tags.push({ t: '脳リセット', c: 'brain' });
+
+    if (warp > 0) tags.push({ t: 'ワープあり', c: 'warp', bolt: true });
+    return tags.slice(0, 3);
+  }
+
+  ARCH_RAW.forEach(arch => {
+    const [key, label, cat, fav, kind, warp, stress, stomach, vessel, req, ex, items] = arch;
+    ARCH_LABEL_MAP[key] = label;
+    const tags = buildTags(arch);
+    items.forEach((it, idx) => {
+      const card = {
+        id: `${key}_${idx}`, key, label, cat, fav, kind,
+        icon: it[0], name: it[1],
+        warp, stress, stomach, vessel, req, tags,
+        ...ex
+      };
+      ALL_CARDS.push(card);
+      CARDS_BY_CAT[cat].push(card);
+    });
+  });
+
+  function rollRank() {
+    const r = Math.random() * 100;
+    let acc = 0;
+    for (const rk of RANKS) {
+      acc += rk.rate;
+      if (r <= acc) {
+        return { ...rk, identity: rk.names[Math.floor(Math.random() * rk.names.length)] };
+      }
+    }
+    return { ...RANKS[1], identity: RANKS[1].names[0] };
+  }
+
+  function pickOne(arr, usedKeys) {
+    const cand = arr.filter(c => !usedKeys.has(c.key));
+    const pool = cand.length ? cand : arr;
+    const item = pool[Math.floor(Math.random() * pool.length)];
+    usedKeys.add(item.key);
+    return item;
+  }
+
+  function dealHand(stress) {
+    const used = new Set();
+    if (stress >= 75 && Math.random() < 0.25) {
+      return [pickOne(CARDS_BY_CAT.A, used), pickOne(CARDS_BY_CAT.A, used), pickOne(CARDS_BY_CAT.A, used)];
+    }
+    const s1 = pickOne(Math.random() < 0.65 ? CARDS_BY_CAT.D : CARDS_BY_CAT.C, used);
+    const s2 = pickOne(Math.random() < 0.65 ? CARDS_BY_CAT.B : CARDS_BY_CAT.C, used);
+    const s3 = pickOne(CARDS_BY_CAT.A, used);
+    return [s1, s2, s3];
+  }
+
+  function buildCharSVG(ch, age, mode, hasHeadband) {
+    if (age >= 300) {
+      return `
+        <g>
+          <circle cx="320" cy="148" r="56" fill="#312E81" opacity="0.28"/>
+          <path d="M291 174 Q320 164 349 174 L356 218 L284 218 Z" fill="#1E1B4B" stroke="#FFD93D" stroke-width="2.5"/>
+          <circle cx="320" cy="148" r="24" fill="#1E1B4B" stroke="#FFD93D" stroke-width="3"/>
+          <circle cx="311" cy="148" r="3" fill="#FFFFFF"/><circle cx="329" cy="148" r="3" fill="#FFFFFF"/>
+          <circle cx="305" cy="136" r="1.8" fill="#FFD93D"/><circle cx="336" cy="140" r="1.8" fill="#74B9FF"/>
+          <circle cx="320" cy="192" r="2" fill="#FFFFFF"/><circle cx="304" cy="200" r="1.8" fill="#FFD93D"/>
+          <line x1="252" y1="158" x2="278" y2="148" stroke="#FFD93D" stroke-width="3" stroke-linecap="round"/>
+          <line x1="252" y1="164" x2="278" y2="156" stroke="#FFD93D" stroke-width="3" stroke-linecap="round"/>
+        </g>`;
+    }
+    if (age >= 200) {
+      return `
+        <g>
+          <polygon points="320,96 364,154 320,214 276,154" fill="#E0F2FE" opacity="0.72" stroke="#4D96FF" stroke-width="3"/>
+          <circle cx="320" cy="150" r="22" fill="#FFFFFF" stroke="#222222" stroke-width="3"/>
+          <circle cx="312" cy="149" r="2.6" fill="#222222"/><circle cx="328" cy="149" r="2.6" fill="#222222"/>
+          <ellipse cx="320" cy="108" rx="18" ry="5" fill="none" stroke="#FFD93D" stroke-width="3.5"/>
+        </g>`;
+    }
+
+    const isGold = age >= 150;
+    const skin = isGold ? '#FFE066' : '#FFE0BD';
+    const shirt = isGold ? '#FFD93D' : ch.shirt;
+    const hairCol = isGold ? '#F59E0B' : age >= 65 ? '#E5E7EB' : ch.hair;
+    const sx = ch.body === 'broad' ? 1.12 : 0.98;
+
+    let hair = '';
+    if (ch.style === 'bun') {
+      hair = `<circle cx="320" cy="118" r="10" fill="${hairCol}" stroke="#222" stroke-width="2.5"/><path d="M296 146 Q298 120 320 122 Q342 120 344 146 Q330 134 320 136 Q310 134 296 146 Z" fill="${hairCol}" stroke="#222" stroke-width="2.5"/>`;
+    } else if (ch.style === 'spiky') {
+      hair = `<path d="M296 142 L300 120 L311 128 L320 116 L329 128 L340 120 L344 142 Q320 132 296 142 Z" fill="${hairCol}" stroke="#222" stroke-width="2.5"/>`;
+    } else if (ch.style === 'messy') {
+      hair = `<path d="M294 148 Q296 118 320 120 Q344 118 346 148 L338 138 L329 144 L320 136 L311 144 L302 138 Z" fill="${hairCol}" stroke="#222" stroke-width="2.5"/>`;
+    } else if (ch.style === 'bob') {
+      hair = `<path d="M294 154 Q295 118 320 120 Q345 118 346 154 L340 144 Q320 134 300 144 Z" fill="${hairCol}" stroke="#222" stroke-width="2.5"/>`;
+    } else {
+      hair = `<path d="M297 144 Q299 120 320 122 Q341 120 343 144 Q330 134 320 136 Q310 134 297 144 Z" fill="${hairCol}" stroke="#222" stroke-width="2.5"/>`;
+    }
+
+    const whiteMesh = (age >= 45 && age < 65 && !isGold) ? `<path d="M308 124 L312 134 M330 124 L326 134" stroke="#E5E7EB" stroke-width="2.2" stroke-linecap="round"/>` : '';
+
+    let eyes = `<circle cx="311" cy="148" r="2.6" fill="#222"/><circle cx="329" cy="148" r="2.6" fill="#222"/>`;
+    let mouth = `<path d="M315 159 Q320 162 325 159" fill="none" stroke="#222" stroke-width="2.4"/>`;
+    let fx = '';
+
+    if (mode === 'stressed') {
+      eyes = `<path d="M306 145 L315 148 L306 151 M334 145 L325 148 L334 151" fill="none" stroke="#222" stroke-width="2.5"/>`;
+      mouth = `<path d="M312 161 Q320 155 328 161" fill="none" stroke="#222" stroke-width="2.5"/>`;
+      fx = `<path d="M294 140 Q290 147 294 149 Q298 147 294 140" fill="#4D96FF" stroke="#222" stroke-width="1.5"/>`;
+    } else if (mode === 'faint') {
+      eyes = `<circle cx="311" cy="148" r="4" fill="#FFF" stroke="#222" stroke-width="2"/><circle cx="329" cy="148" r="4" fill="#FFF" stroke="#222" stroke-width="2"/>`;
+      mouth = `<ellipse cx="320" cy="159" rx="6" ry="5" fill="#FF6B6B" stroke="#222" stroke-width="2"/><path d="M324 163 Q326 171 322 173 Q319 171 321 163" fill="#8ECAE6" stroke="#222" stroke-width="1.5"/>`;
+      fx = `<ellipse cx="320" cy="108" rx="16" ry="5" fill="none" stroke="#FFD93D" stroke-width="3.5"/>`;
+    } else if (mode === 'void') {
+      eyes = `<circle cx="311" cy="148" r="4" fill="#FFF" stroke="#222" stroke-width="2"/><circle cx="311" cy="148" r="1.2" fill="#222"/><circle cx="329" cy="148" r="4" fill="#FFF" stroke="#222" stroke-width="2"/><circle cx="329" cy="148" r="1.2" fill="#222"/>`;
+      mouth = `<line x1="314" y1="161" x2="326" y2="161" stroke="#222" stroke-width="2.5"/>`;
+      fx = `<rect x="299" y="130" width="42" height="16" fill="#475569" opacity="0.28"/>`;
+    }
+
+    const ageLines = age >= 45 && !isGold ? `<path d="M304 154 L308 156 M336 154 L332 156" stroke="#8D7B68" stroke-width="1.6"/>` : '';
+    const wrinkles = age >= 65 && !isGold ? `<path d="M312 136 L328 136" stroke="#8D7B68" stroke-width="1.3"/>` : '';
+    const thirdEye = isGold ? `<ellipse cx="320" cy="138" rx="4.5" ry="2.6" fill="#FFF" stroke="#B45309" stroke-width="1.8"/><circle cx="320" cy="138" r="1.5" fill="#E84545"/>` : '';
+    const glasses = ch.glasses ? `<circle cx="311" cy="148" r="6" fill="none" stroke="#222" stroke-width="2"/><circle cx="329" cy="148" r="6" fill="none" stroke="#222" stroke-width="2"/><line x1="317" y1="148" x2="323" y2="148" stroke="#222" stroke-width="2"/>` : '';
+    const band = (hasHeadband || ch.band) ? `<rect x="298" y="134" width="44" height="6" rx="2" fill="${hasHeadband ? '#6BCB77' : '#FFF'}" stroke="#222" stroke-width="2"/>` : '';
+    const tie = ch.tie ? `<polygon points="320,174 316,186 320,206 324,186" fill="#E84545" stroke="#222" stroke-width="1.8"/>` : '';
+    const hp = ch.headphones ? `<path d="M294 148 A26 26 0 0 1 346 148" fill="none" stroke="#222" stroke-width="3.5"/><rect x="290" y="142" width="7" height="14" rx="3" fill="#FF6B6B" stroke="#222" stroke-width="2"/><rect x="343" y="142" width="7" height="14" rx="3" fill="#FF6B6B" stroke="#222" stroke-width="2"/>` : '';
+    const aura = (age >= 100 || isGold) ? `<circle cx="320" cy="152" r="46" fill="#FFD93D" opacity="0.32"/>` : '';
+
+    return `
+      <g transform="translate(320, 212) scale(${sx}, 1) translate(-320, -212)">
+        ${aura}
+        <path d="M291 170 Q320 162 349 170 L355 214 L285 214 Z" fill="${shirt}" stroke="#222" stroke-width="3"/>
+        ${tie}
+        <circle cx="320" cy="147" r="22" fill="${skin}" stroke="#222" stroke-width="3"/>
+        ${hair}${whiteMesh}${band}${hp}${ageLines}${wrinkles}${thirdEye}${eyes}${glasses}${mouth}${fx}
+      </g>`;
+  }
+
+  function renderStage(svgId, opts) {
+    const svg = $(svgId);
+    if (!svg) return;
+    const { ch, age, mode, isNight, seasonIdx, isGod, hasHeadband, foodIcon, isHero } = opts;
+    const wall = mode === 'void' ? '#DDE2E8' : '#F6EED9';
+    const tatami = mode === 'void' ? '#BFC9B8' : '#D5DF9D';
+    const skyColors = ['#8ECAE6', '#60A5FA', '#FDBA74', '#CBD5E1'];
+    const sky = isNight ? '#24344D' : mode === 'void' ? '#CBD5E1' : skyColors[seasonIdx % 4];
+    const windowDeco = isNight ? `<circle cx="48" cy="48" r="7" fill="#FFD93D"/>` : `<text x="46" y="54" font-size="18">${SEASON_ICONS[seasonIdx % 4]}</text>`;
+
+    const reaper = age >= 100 ? `
+      <g transform="translate(${isGod ? 148 : 194}, 76)">
+        <path d="M18 42 Q35 12 52 42 L58 106 L12 106 Z" fill="#2D2638" stroke="#222" stroke-width="3"/>
+        <circle cx="35" cy="30" r="14" fill="#F8F9FA" stroke="#222" stroke-width="3"/>
+        <circle cx="30" cy="29" r="3" fill="#222"/><circle cx="40" cy="29" r="3" fill="#222"/>
+        <line x1="10" y1="14" x2="10" y2="102" stroke="#5C4033" stroke-width="4"/>
+        <path d="M10 16 Q-10 18 -16 32 Q-2 25 10 25 Z" fill="#CBD5E1" stroke="#222" stroke-width="2.5"/>
+      </g>` : '';
+
+    const steam = isHero ? `
+      <g class="hero-steam">
+        <path d="M135 152 Q130 140 136 130" fill="none" stroke="#FFF" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M150 148 Q145 136 151 126" fill="none" stroke="#FFF" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M165 152 Q160 140 166 130" fill="none" stroke="#FFF" stroke-width="3.5" stroke-linecap="round"/>
+      </g>` : '';
+
+    const charMarkup = isHero
+      ? `<g class="hero-bob">${buildCharSVG(ch, age, mode, hasHeadband)}</g>`
+      : buildCharSVG(ch, age, mode, hasHeadband);
+
+    svg.innerHTML = `
+      <rect x="0" y="0" width="460" height="176" fill="${wall}"/>
+      <rect x="0" y="176" width="460" height="74" fill="${tatami}"/>
+      <line x1="0" y1="176" x2="460" y2="176" stroke="#222" stroke-width="3"/>
+      <rect x="22" y="24" width="96" height="68" fill="${sky}" stroke="#222" stroke-width="3"/>
+      ${windowDeco}
+      <line x1="70" y1="24" x2="70" y2="92" stroke="#222" stroke-width="2.5"/>
+      <line x1="22" y1="58" x2="118" y2="58" stroke="#222" stroke-width="2.5"/>
+      <circle cx="156" cy="46" r="16" fill="#FFF" stroke="#222" stroke-width="3"/>
+      <line x1="156" y1="46" x2="156" y2="36" stroke="#222" stroke-width="2.5"/>
+      <line x1="156" y1="46" x2="164" y2="46" stroke="#E84545" stroke-width="2.5"/>
+      <rect x="188" y="28" width="38" height="36" rx="4" fill="#FFF" stroke="#222" stroke-width="2.5"/>
+      <rect x="188" y="28" width="38" height="10" rx="2" fill="#FF6B6B" stroke="#222" stroke-width="2"/>
+      <text x="207" y="57" text-anchor="middle" font-size="14" font-weight="900" fill="#222">${Math.floor(age)}</text>
+      ${reaper}
+      <ellipse cx="320" cy="214" rx="44" ry="11" fill="#68A357" stroke="#222" stroke-width="2.5"/>
+      ${charMarkup}
+      <rect x="64" y="188" width="174" height="15" rx="4" fill="#C68B59" stroke="#222" stroke-width="3"/>
+      <rect x="78" y="203" width="14" height="28" fill="#8D5524" stroke="#222" stroke-width="3"/>
+      <rect x="210" y="203" width="14" height="28" fill="#8D5524" stroke="#222" stroke-width="3"/>
+      ${steam}
+      <text x="150" y="182" text-anchor="middle" font-size="34">${mode === 'void' ? '🥣' : (foodIcon || '🍜')}</text>
+    `;
+  }
+
+  let selectedFav = 'ramen';
+  let S = null;
+  let pendingNext = null;
+  let warpInterval = null;
+  let warpLanded = false;
+  let codexTab = 'cards';
+  let codexFilter = 'all';
+
+  function showScreen(name) {
+    ['title', 'howto', 'play'].forEach(k => {
+      const el = $(`screen-${k}`);
+      if (el) el.classList.toggle('active', k === name);
+    });
+  }
+
+  function closeAllModals() {
+    clearInterval(warpInterval);
+    ['modalResult', 'modalEvent', 'modalExtra', 'modalWarp', 'modalVoid', 'modalGameOver', 'modalHistory', 'modalCodex', 'modalPrivacy'].forEach(id => {
+      const el = $(id);
+      if (el) el.classList.remove('active');
+    });
+  }
+
+  function initAdSlots() {
+    document.querySelectorAll('.ad-slot').forEach(slot => {
+      const inner = slot.querySelector('.ad-inner');
+      if (!inner) return;
+      const hasContent = Array.from(inner.childNodes).some(node =>
+        node.nodeType === 1 || (node.nodeType === 3 && node.textContent.trim().length > 0)
+      );
+      slot.classList.toggle('has-ad', hasContent);
+    });
+  }
+
+  function syncMuteButtons() {
+    document.querySelectorAll('.mute-btn').forEach(b => { b.textContent = AUDIO.muted ? '🔇' : '🔊'; });
+  }
+
+  function toggleMute() {
+    AUDIO.muted = !AUDIO.muted;
+    syncMuteButtons();
+    if (AUDIO.muted) AUDIO.stopBGM();
+    else {
+      AUDIO.pop();
+      if (S && S.phase === 'PLAYING') updatePlayBGM();
+      else if (S && S.phase === 'FEVER') AUDIO.setBGM('fever');
+    }
+  }
+
+  function updatePlayBGM() {
+    if (!S || S.phase !== 'PLAYING') return;
+    AUDIO.setBGM((S.stress >= 80 || S.vessel >= 80) ? 'pinch' : 'normal');
+  }
+
+  function unlockEvoByAge(age) {
+    EVOLUTIONS.forEach(ev => {
+      if (age >= ev.minAge) unlockCodex('evo', ev.id);
+    });
+  }
+
+  function renderTitle() {
+    const favObj = FAVORITES.find(f => f.id === selectedFav) || FAVORITES[0];
+    renderStage('titleHeroSvg', {
+      ch: CHARACTERS[0], age: 22, mode: 'faint', isNight: false, seasonIdx: 0,
+      isGod: false, hasHeadband: false, foodIcon: favObj.icon, isHero: true
+    });
+    const grid = $('favGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    FAVORITES.forEach(f => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fav-btn' + (f.id === selectedFav ? ' selected' : '');
+      btn.innerHTML = `<span>${f.icon}</span><span>${f.name}</span>`;
+      btn.addEventListener('click', () => { AUDIO.pop(); selectedFav = f.id; renderTitle(); });
+      grid.appendChild(btn);
+    });
+  }
+
+  function goTitle() {
+    AUDIO.pop();
+    AUDIO.stopBGM();
+    closeAllModals();
+    if (S) S.phase = 'TITLE';
+    renderTitle();
+    showScreen('title');
+  }
+
+  function openHowto(fromBtn) {
+    AUDIO.pop();
+    const back = $('btnHowtoBack');
+    if (back) back.style.display = fromBtn ? 'block' : 'none';
+    showScreen('howto');
+  }
+
+  function onClickTitleStart() {
+    AUDIO.pop();
+    const sv = loadSave();
+    if (!sv.seenTutorial) {
+      sv.seenTutorial = true;
+      saveStore(sv);
+      openHowto(false);
+    } else {
+      startGame();
+    }
+  }
+
+  function startGame() {
+    AUDIO.pop();
+    closeAllModals();
+    const rank = rollRank();
+    const ch = CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)];
+    unlockCodex('chars', ch.id);
+    unlockEvoByAge(22);
+
+    S = {
+      phase: 'PLAYING',
+      fav: selectedFav,
+      rank, ch,
+      age: 22, turn: 0,
+      stress: 20, stomach: rank.stomach, vessel: 0,
+      meals: 0, faints: 0,
+      skills: [],
+      counts: { night: 0, fat: 0, spicy: 0, garlic: 0, med: 0, safe: 0, delivery: 0 },
+      flags: {
+        brainTolerance: 0, prepMult: 1.0, warpBonusNext: 0,
+        fatBoostNext: false, vesselHalfNext: false, stomachGuardNext: false,
+        shieldNext: false, cheatDayNext: false, divorceBoost: false,
+        fired: false, spicyToilet: false, highMindTurns: 0
+      },
+      prompt: null,
+      cards: [],
+      pendingCard: null,
+      pendingExtra: null,
+      pendingWarp: null,
+      lastFoodIcon: (FAVORITES.find(f => f.id === selectedFav) || FAVORITES[0]).icon,
+      lastCause: '',
+      logs: []
+    };
+
+    addLog(`スタート：${ch.name}`);
+    showScreen('play');
+    beginTurn();
+  }
+
+  function hasSkill(id) { return S && S.skills.includes(id); }
+
+  function grantSkill(id) {
+    if (hasSkill(id)) return null;
+    const obj = SKILLS.find(x => x.id === id);
+    if (!obj) return null;
+    S.skills.push(id);
+    unlockCodex('skills', id);
+    AUDIO.piron();
+    addLog(`クセ獲得【${obj.name}】`);
+    return obj;
+  }
+
+  function checkAutoSkills() {
+    const got = [];
+    const go = (cond, id) => { if (cond) { const r = grantSkill(id); if (r) got.push(r); } };
+    go(S.counts.night >= 3, 'night_king');
+    go(S.counts.fat >= 3, 'fat_coat');
+    go(S.counts.spicy >= 3, 'pain_bug');
+    go(S.faints >= 2, 'grow_stomach');
+    go(S.counts.med >= 3, 'cabagin');
+    go(S.counts.garlic >= 3, 'garlic_aura');
+    go(S.counts.safe >= 3, 'herbivore');
+    go(S.counts.delivery >= 3, 'hikikomori');
+    return got;
+  }
+
+  function addLog(text) {
+    if (!S) return;
+    const line = `[${Math.floor(S.age)}歳] ${text}`;
+    S.logs.unshift(line);
+    if (S.logs.length > 60) S.logs.pop();
+    const tk = $('logTicker');
+    if (tk) tk.textContent = line;
+  }
+
+  function spawnFloat(boxId, text, cls) {
+    const box = $(boxId);
+    if (!box) return;
+    const el = document.createElement('div');
+    el.className = `float-pop ${cls}`;
+    el.textContent = text;
+    box.appendChild(el);
+    setTimeout(() => el.remove(), 1100);
+  }
+
+  function beginTurn() {
+    if (!S || S.phase === 'GAMEOVER') return;
+    S.turn++;
+    unlockEvoByAge(S.age);
+
+    if (hasSkill('high_mind')) {
+      S.flags.highMindTurns++;
+      S.vessel = Math.max(0, S.vessel - 8);
+      if (S.flags.highMindTurns >= 2 && Math.random() < 0.55) {
+        S.skills = S.skills.filter(id => id !== 'high_mind');
+        const sk = grantSkill('rebound');
+        S.stress = Math.min(100, S.stress + 28);
+        S.flags.cheatDayNext = true;
+        unlockCodex('buffs', 'cheatDayNext');
+        AUDIO.devil();
+        shakeApp();
+        addLog('運動で膝を故障！');
+        openResultModal({
+          title: 'ボキッ!! 膝をやった!!',
+          sub: '調子に乗って走りすぎた…動けないイライラが爆発！',
+          pills: [{ text: 'イライラ +28%', cls: 'bad' }],
+          skills: sk ? [sk] : [],
+          onClose: () => { if (!checkGameOver()) setupPlayingTurn(); }
+        });
+        return;
+      }
+    }
+
+    if (S.turn > 1 && Math.random() < 0.28) {
+      if (triggerLifeEvent()) return;
+    }
+
+    setupPlayingTurn();
+  }
+
+  function triggerLifeEvent() {
+    S.phase = 'EVENT';
+    if (S.turn % 6 === 0) {
+      const lv = S.rank.lv;
+      let msg = '「年相応の数値ですね。脂はほどほどに。」';
+      if (lv === 7) msg = '「……あ、あなたは……神……！？」医者がカルテを落として土下座した！';
+      else if (lv >= 5) msg = '「異常に頑丈な内臓です！医学の常識を超えています！」';
+      else if (lv >= 3) msg = '「なかなかタフな胃袋ですね。」';
+      openEventModal('🩺 定期健康診断', msg, [{ label: '診察室を出る', primary: true, fn: () => setupPlayingTurn() }]);
+      return true;
+    }
+
+    if (Math.random() < 0.22) {
+      openEventModal('💉 怪しい整体師が現れた', '「特製オイル施術を受けないか？胃袋が倍になるか、内臓が壊れるか五分五分だ！」', [
+        {
+          label: '施術を受ける', primary: true, fn: () => {
+            if (Math.random() < 0.5) {
+              AUDIO.piron();
+              S.stomach = Math.round(S.stomach * 1.6);
+              S.vessel = Math.max(0, S.vessel - 30);
+              addLog('怪しい整体が大成功！');
+              openResultModal({
+                title: '施術大成功!!',
+                sub: '謎のツボが完璧にハマり、胃袋が鋼鉄になった！',
+                pills: [{ text: '胃袋キャパ 1.6倍', cls: 'good' }, { text: '血管ヤバ度 -30%', cls: 'good' }],
+                onClose: () => setupPlayingTurn()
+              });
+            } else {
+              AUDIO.devil();
+              shakeApp();
+              S.vessel += 28;
+              S.stress += 26;
+              addLog('怪しい整体が大失敗…');
+              openResultModal({
+                title: '施術大失敗!!',
+                sub: '変な音がした…体中が痛い…',
+                pills: [{ text: '血管ヤバ度 +28%', cls: 'bad' }, { text: 'イライラ +26%', cls: 'bad' }],
+                onClose: () => { if (!checkGameOver()) setupPlayingTurn(); }
+              });
+            }
+          }
+        },
+        { label: '丁重に断る', primary: false, fn: () => setupPlayingTurn() }
+      ]);
+      return true;
+    }
+
+    const pool = [];
+    if (!hasSkill('high_mind') && !hasSkill('hikikomori')) {
+      pool.push({
+        title: '🏃 急に運動に目覚めた！',
+        sub: '「今日から生まれ変わる！」爽やかな汗が気持ちいい！',
+        run: () => {
+          const sk = grantSkill('high_mind');
+          S.flags.highMindTurns = 0;
+          S.vessel = Math.max(0, S.vessel - 10);
+          S.flags.cheatDayNext = true;
+          unlockCodex('buffs', 'cheatDayNext');
+          return { pills: [{ text: '血管ヤバ度 -10%', cls: 'good' }], skills: sk ? [sk] : [] };
+        }
+      });
+    }
+    if (!S.flags.fired) {
+      pool.push({
+        title: '💼 上司「これ今日中ね」',
+        sub: hasSkill('garlic_aura') ? '強烈なニンニク臭で上司が逃げていった！' : '定時5分前の無茶振り！脳が脂を求め始めた！',
+        run: () => {
+          if (hasSkill('garlic_aura')) return { pills: [{ text: 'ニンニク臭で回避', cls: 'good' }] };
+          S.stress += 26;
+          return { pills: [{ text: 'イライラ +26%', cls: 'bad' }] };
+        }
+      });
+    }
+    pool.push(
+      {
+        title: '💘 恋人に「最近太った？」と言われた',
+        sub: hasSkill('garlic_aura') ? 'ニンニク臭でそもそも周りに誰もいなかった！' : '悔しすぎる…次の暴食に背徳の炎が灯った！',
+        run: () => {
+          if (hasSkill('garlic_aura')) return { pills: [{ text: '孤高の回避', cls: 'good' }] };
+          S.stress += 24; S.flags.cheatDayNext = true;
+          unlockCodex('buffs', 'cheatDayNext');
+          return { pills: [{ text: 'イライラ +24%', cls: 'bad' }, { text: 'ご褒美チャンス', cls: 'mult' }] };
+        }
+      },
+      {
+        title: '📱 推しのガチャで天井爆死',
+        sub: '画面を閉じた瞬間、どうしようもない怒りが押し寄せた…',
+        run: () => { S.stress += 30; return { pills: [{ text: 'イライラ +30%', cls: 'bad' }] }; }
+      },
+      {
+        title: '📦 実家から大量の米と餅が届いた',
+        sub: '炭水化物の圧がすごい！胃袋が元気になった！',
+        run: () => { S.stomach += 22; return { pills: [{ text: '胃袋キャパ +22', cls: 'good' }] }; }
+      }
+    );
+
+    const ev = pool[Math.floor(Math.random() * pool.length)];
+    const res = ev.run();
+    addLog(`イベント：${ev.title}`);
+    openResultModal({
+      title: ev.title, sub: ev.sub, pills: res.pills, skills: res.skills || [],
+      onClose: () => { if (!checkGameOver()) setupPlayingTurn(); }
+    });
+    return true;
+  }
+
+  function setupPlayingTurn() {
+    closeAllModals();
+    if (!S) return;
+    S.phase = 'PLAYING';
+    updatePlayBGM();
+
+    let natStress = 18 + Math.floor(Math.random() * 10);
+    if (hasSkill('rebound')) natStress += 14;
+
+    if (S.rank.lv === 7 && S.turn === 1) {
+      S.prompt = { type: 'god', text: '体が黄金に輝いている…どんな脂も受け止められる！', tag: '✨ 食物神', mult: 2.0, stressAdd: 0, isNight: false };
+    } else if (S.age >= 100 && S.turn % 3 === 0) {
+      S.prompt = { type: 'reaper', text: S.rank.lv === 7 ? '死神が来たが隅でガタガタ震えている…！' : '死神襲来！気絶ワープして居留守を使え！', tag: '💀 死神', mult: 2.0, stressAdd: natStress, isNight: true };
+    } else if (S.flags.cheatDayNext) {
+      S.flags.cheatDayNext = false;
+      S.prompt = { type: 'cheat', text: '「今日めっちゃ頑張ったし、ご褒美に1回だけいいよな？」', tag: '😈 ご褒美', mult: 2.5, stressAdd: natStress, isNight: true };
+    } else if (Math.random() < 0.35) {
+      const taboos = ['健康診断まであと8時間。', '「明日からダイエット」宣言の2時間後。', '深夜2時40分、なぜか目が冴えた。'];
+      S.prompt = { type: 'taboo', text: taboos[Math.floor(Math.random() * taboos.length)], tag: '🔥 深夜', mult: 2.0, stressAdd: natStress + 4, isNight: true };
+    } else {
+      const normals = ['今日も1日が終わった。腹が減った。', 'SNSを見ていたらイライラしてきた。', '深夜の静けさに背脂が呼んでいる。'];
+      S.prompt = { type: 'normal', text: normals[Math.floor(Math.random() * normals.length)], tag: '日常', mult: 1.0, stressAdd: natStress, isNight: Math.random() < 0.55 };
+    }
+
+    S.cards = dealHand(S.stress);
+    renderPlayScreen();
+  }
+
+  function renderPlayScreen() {
+    if (!S || !S.prompt) return;
+    const ageEl = $('hudAge');
+    ageEl.textContent = `${Math.floor(S.age)}歳`;
+    ageEl.className = 'age-big' + (S.age >= 100 ? ' centurion' : '');
+    const seasonIdx = (S.turn - 1) % 4;
+    $('hudSeason').textContent = `${S.turn}ターン・${SEASONS[seasonIdx]}`;
+    $('charNameplate').textContent = S.ch.name;
+
+    renderStage('stageSvg', {
+      ch: S.ch, age: S.age, mode: S.stress >= 70 ? 'stressed' : 'normal',
+      isNight: S.prompt.isNight, seasonIdx, isGod: S.rank.lv === 7,
+      hasHeadband: hasSkill('high_mind'), foodIcon: S.lastFoodIcon, isHero: false
+    });
+
+    const sp = $('stageSpeech');
+    sp.className = 'stage-caption' + (S.prompt.type !== 'normal' ? ` ${S.prompt.type}` : '');
+    $('speechText').textContent = S.prompt.text;
+    const tg = $('speechTag');
+    tg.className = 'speech-tag' + (S.prompt.type !== 'normal' ? ` ${S.prompt.type}` : '');
+    tg.textContent = S.prompt.tag;
+
+    const st = Math.max(0, Math.min(100, Math.round(S.stress)));
+    const sm = Math.max(0, Math.round(S.stomach));
+    const vs = Math.max(0, Math.min(100, Math.round(S.vessel)));
+
+    $('valStress').textContent = `${st}%`;
+    $('barStress').style.width = `${st}%`;
+    $('boxStress').className = 'gauge-card' + (st >= 75 ? ' danger' : '');
+
+    $('valStomach').textContent = sm;
+    $('barStomach').style.width = `${Math.min(100, Math.round(sm / 1.5))}%`;
+    $('boxStomach').className = 'gauge-card' + (sm <= 25 ? ' danger' : '');
+
+    $('valVessel').textContent = `${vs}%`;
+    $('barVessel').style.width = `${vs}%`;
+    $('boxVessel').className = 'gauge-card' + (vs >= 75 ? ' danger' : '');
+
+    const row = $('pillRow');
+    row.innerHTML = '';
+    const addPill = (text, cls, tip) => {
+      const b = document.createElement('span');
+      b.className = `trait-pill ${cls}`;
+      b.textContent = text;
+      b.addEventListener('click', () => showToast(tip));
+      row.appendChild(b);
+    };
+    if (S.flags.brainTolerance >= 1) addPill(S.flags.brainTolerance >= 2 ? '🧠 脳が完全慣れ' : '🧠 脳が慣れてきた', 'tol', '連続気絶で飛距離低下＆永眠リスク増。ケアや味変でリセット');
+    if (S.flags.prepMult > 1) addPill(`💊 仕込み ×${S.flags.prepMult}`, 'buff', '次の暴食ワープ倍率がアップ中');
+    if (S.flags.vesselHalfNext) addPill('🛡️ 次血管半減', 'buff', '次の暴食で受ける血管ヤバ度が半減');
+    if (S.flags.stomachGuardNext) addPill('🍍 胃袋負担無効', 'buff', '次の暴食の胃袋負担を無効化');
+    if (S.flags.shieldNext) addPill('⚡ 永眠ガード', 'buff', '次の気絶で永眠しない');
+    if (S.prompt.type === 'cheat') addPill('😈 ご褒美 ×2.5', 'cheat', '今ターンの暴食ワープ倍率が ×2.5');
+    S.skills.forEach(id => {
+      const sk = SKILLS.find(x => x.id === id);
+      if (sk) addPill(sk.name, sk.type, `【${sk.name}】${sk.desc}`);
+    });
+    if (!row.children.length) row.innerHTML = `<span class="quirk-empty">ついたクセ：なし</span>`;
+
+    const stack = $('cardsStack');
+    stack.innerHTML = '';
+    const boltSvg = `<svg class="bolt-svg" viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg>`;
+    S.cards.forEach((c, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `food-card cat-${c.cat}`;
+      const tagsHtml = c.tags.map(t => `<span class="ftag ${t.c}">${t.bolt ? boltSvg : ''}${t.t}</span>`).join('');
+      btn.innerHTML = `
+        <div class="food-icon">${c.icon}</div>
+        <div class="food-info">
+          <div class="food-name">${c.name}</div>
+          <div class="food-tags">${tagsHtml}</div>
+        </div>`;
+      btn.addEventListener('click', () => onSelectCard(idx));
+      stack.appendChild(btn);
+    });
+  }
+
+  function onSelectCard(idx) {
+    if (!S || S.phase !== 'PLAYING' || !S.cards[idx]) return;
+    const c = S.cards[idx];
+    S.lastFoodIcon = c.icon;
+    S.meals++;
+    unlockCodex('cards', c.id);
+
+    const prevStress = S.stress, prevStomach = S.stomach, prevVessel = S.vessel;
+    S.stress += S.prompt.stressAdd;
+    let decay = S.age >= 70 ? 7 : S.age >= 45 ? 4 : 2;
+    if (hasSkill('herbivore')) decay += 4;
+    S.stomach -= decay;
+
+    if (c.warp === 0) {
+      AUDIO.pop();
+      if (c.kind === 'safe') S.counts.safe++;
+      if (c.kind === 'med') S.counts.med++;
+      if (c.resetBrain) S.flags.brainTolerance = 0;
+      if (c.prepMult) {
+        S.flags.prepMult = Math.max(S.flags.prepMult, hasSkill('cabagin') ? +(c.prepMult + 0.5).toFixed(1) : c.prepMult);
+        unlockCodex('buffs', 'prepMult');
+      }
+      if (c.warpBonusNext) S.flags.warpBonusNext += c.warpBonusNext;
+      if (c.vesselHalfNext) { S.flags.vesselHalfNext = true; unlockCodex('buffs', 'vesselHalfNext'); }
+      if (c.stomachGuardNext) { S.flags.stomachGuardNext = true; unlockCodex('buffs', 'stomachGuardNext'); }
+      if (c.shieldNext) { S.flags.shieldNext = true; unlockCodex('buffs', 'shieldNext'); }
+      if (c.cheatTrigger) { S.flags.cheatDayNext = true; unlockCodex('buffs', 'cheatDayNext'); }
+
+      S.stress = Math.max(0, S.stress + c.stress);
+      S.vessel = Math.max(0, S.vessel + c.vessel);
+      S.stomach = Math.max(0, S.stomach + c.stomach);
+      S.age += 1;
+      const newSkills = checkAutoSkills();
+      addLog(`${c.icon} ${c.name}`);
+
+      const dS = Math.round(S.stress - prevStress);
+      const dM = Math.round(S.stomach - prevStomach);
+      const dV = Math.round(S.vessel - prevVessel);
+      if (dS !== 0) spawnFloat('boxStress', `${dS > 0 ? '+' : ''}${dS}%`, dS > 0 ? 'bad' : 'good');
+      if (dM !== 0) spawnFloat('boxStomach', `${dM > 0 ? '+' : ''}${dM}`, dM > 0 ? 'good' : 'bad');
+      if (dV !== 0) spawnFloat('boxVessel', `${dV > 0 ? '+' : ''}${dV}%`, dV > 0 ? 'bad' : 'good');
+
+      if (S.prompt.type === 'reaper' && S.rank.lv !== 7) {
+        return triggerGameOver('死神の前で気絶できず連行された');
+      }
+
+      const pills = [];
+      if (c.vessel < 0) pills.push({ text: `血管 ${c.vessel}%`, cls: 'good' });
+      if (c.stress < 0) pills.push({ text: `イライラ ${c.stress}%`, cls: 'good' });
+      if (c.stress > 0) pills.push({ text: `イライラ +${c.stress}%`, cls: 'bad' });
+      if (c.stomach > 0) pills.push({ text: `胃袋 +${c.stomach}`, cls: 'good' });
+      if (c.resetBrain) pills.push({ text: '脳リセット', cls: 'good' });
+      if (c.prepMult) pills.push({ text: `次倍率 ×${S.flags.prepMult}`, cls: 'mult' });
+
+      openResultModal({
+        title: `${c.name} 完了!!`,
+        sub: 'コンディションを整えた！',
+        pills, skills: newSkills,
+        onClose: () => { if (!checkGameOver()) beginTurn(); }
+      });
+      return;
+    }
+
+    if (!S.flags.stomachGuardNext && c.req > S.stomach * 1.15 && Math.random() < 0.58) {
+      AUDIO.devil();
+      shakeApp();
+      const dmg = S.rank.lv === 7 ? 0 : Math.round(c.vessel * S.rank.dmgMult * 0.8);
+      S.vessel += dmg;
+      S.stomach = Math.max(0, S.stomach - 6);
+      S.age += 1;
+      addLog(`🤮 胃袋キャパ負け：血管+${dmg}%`);
+      if (S.prompt.type === 'reaper' && S.rank.lv !== 7) return triggerGameOver('死神の前で気絶できず連行された');
+      openResultModal({
+        title: 'ウッ…胃袋が負けた!!',
+        sub: '胃袋キャパが足りず、受け止めきれなかった…',
+        pills: [{ text: `血管ヤバ度 +${dmg}%`, cls: 'bad' }],
+        onClose: () => { if (!checkGameOver()) beginTurn(); }
+      });
+      return;
+    }
+
+    if (c.resetBrain) S.flags.brainTolerance = 0;
+    if (c.fatBoostNext) { S.flags.fatBoostNext = true; unlockCodex('buffs', 'fatBoostNext'); }
+    if (c.prepMult) { S.flags.prepMult = Math.max(S.flags.prepMult, c.prepMult); unlockCodex('buffs', 'prepMult'); }
+    if (S.prompt.isNight) S.counts.night++;
+    if (c.kind === 'fat') S.counts.fat++;
+    if (c.kind === 'garlic') S.counts.garlic++;
+    if (c.kind === 'spicy' || c.spicyRisk) { S.counts.spicy++; S.flags.spicyToilet = true; }
+    if (c.kind === 'delivery') S.counts.delivery++;
+
+    S.pendingCard = { card: c, extraMult: 1.0, extraLabel: '' };
+    if (S.vessel < 90 && Math.random() < 0.42) openExtraModal();
+    else finalizeBinge();
+  }
+
+  function openExtraModal() {
+    closeAllModals();
+    S.phase = 'EXTRA';
+    AUDIO.devil();
+    const ex = EXTRA_OPTIONS[Math.floor(Math.random() * EXTRA_OPTIONS.length)];
+    S.pendingExtra = ex;
+    $('extraQuote').textContent = ex.text;
+    $('extraInfo').textContent = `ワープ倍率が ×${ex.mult} に跳ね上がる！ただし血管ヤバ度も急上昇する。`;
+    $('modalExtra').classList.add('active');
+  }
+
+  function resolveExtra(accept) {
+    if (!S || S.phase !== 'EXTRA' || !S.pendingCard) return;
+    $('modalExtra').classList.remove('active');
+    S.phase = 'RESOLVING';
+    if (accept && S.pendingExtra) {
+      AUDIO.eat();
+      shakeApp();
+      const ex = S.pendingExtra;
+      if (ex.kind === 'garlic') S.counts.garlic++;
+      if (ex.kind === 'spicy') { S.counts.spicy++; S.flags.spicyToilet = true; }
+      if (ex.kind === 'fat') S.counts.fat++;
+      if (S.rank.lv !== 7) S.vessel += Math.round(ex.vessel * S.rank.dmgMult);
+      S.pendingCard.extraMult = ex.mult;
+      S.pendingCard.extraLabel = `追い打ち ×${ex.mult}`;
+      if (S.vessel >= 100) return triggerGameOver('もう1品の追い打ちで血管破裂');
+    } else {
+      AUDIO.pop();
+    }
+    finalizeBinge();
+  }
+
+  function finalizeBinge() {
+    if (!S || !S.pendingCard) return;
+    const { card: c, extraMult, extraLabel } = S.pendingCard;
+    AUDIO.eat();
+
+    const vRes = calcVesselDmg(c, S.rank, S.flags.vesselHalfNext, hasSkill('night_king'), hasSkill('fat_coat'), S.prompt.isNight);
+    const pills = [];
+    if (S.rank.lv === 7) {
+      pills.push({ text: '食物神の脂回復', cls: 'good' });
+    } else {
+      if (vRes.halved) { S.flags.vesselHalfNext = false; pills.push({ text: '仕込み血管半減', cls: 'good' }); }
+      if (vRes.coated) pills.push({ text: '背脂コーティング', cls: 'good' });
+    }
+    const finalDmg = vRes.dmg;
+    S.vessel = Math.max(0, S.vessel + finalDmg);
+    if (finalDmg > 0 && hasSkill('pain_bug')) S.stress = Math.max(0, S.stress - 16);
+
+    S.stress = Math.max(0, S.stress + c.stress);
+    let rawSt = c.stomach;
+    if (S.flags.stomachGuardNext && rawSt < 0) { rawSt = 0; S.flags.stomachGuardNext = false; }
+    S.stomach = Math.max(0, S.stomach + rawSt);
+
+    if (S.rank.lv !== 7 && S.vessel >= 100) {
+      return triggerGameOver('背脂と塩分の蓄積で血管破裂');
+    }
+
+    const faintChance = extraMult > 1 ? 0.92 : (S.prompt.type === 'reaper' ? 0.85 : 0.74);
+    if (Math.random() <= faintChance) {
+      let mult = S.rank.warpMult * BAL.WARP_SCALE;
+      const multTags = [];
+      if (S.prompt.mult > 1) { mult *= S.prompt.mult; multTags.push(`${S.prompt.tag} ×${S.prompt.mult}`); }
+      if (S.fav === c.fav) { mult *= 1.25; multTags.push('大好物 ×1.25'); }
+      if (S.flags.prepMult > 1) { mult *= S.flags.prepMult; multTags.push(`仕込み ×${S.flags.prepMult}`); S.flags.prepMult = 1.0; }
+      if (S.flags.fatBoostNext && c.kind === 'fat') { mult *= 1.5; multTags.push('脂ブースト ×1.5'); S.flags.fatBoostNext = false; }
+      if (extraMult > 1) { mult *= extraMult; multTags.push(extraLabel); }
+      if (S.flags.divorceBoost) { mult *= 1.8; multTags.push('ヤケ食い ×1.8'); S.flags.divorceBoost = false; }
+      if (S.stress >= 60) { mult *= 1.3; multTags.push('限界背徳 ×1.3'); }
+      if (c.kind === 'delivery' && hasSkill('hikikomori')) { mult *= 1.5; multTags.push('引きこもり ×1.5'); }
+      if (hasSkill('night_king') && S.prompt.isNight) { mult *= 1.3; multTags.push('深夜の帝王 ×1.3'); }
+      if (c.randomWild) { const wm = +(0.6 + Math.random() * 1.4).toFixed(1); mult *= wm; multTags.push(`ランダム ×${wm}`); }
+
+      let tolMult = 1.0;
+      if (S.flags.brainTolerance === 1) { tolMult = 0.55; multTags.push('脳の慣れ 低下'); }
+      else if (S.flags.brainTolerance >= 2) { tolMult = 0.30; multTags.push('脳が完全慣れ'); }
+
+      const bonusYrs = S.flags.warpBonusNext;
+      S.flags.warpBonusNext = 0;
+      const warpYears = Math.max(1, Math.round(c.warp * mult * tolMult) + bonusYrs);
+
+      let eternalRisk = S.rank.lv === 7 ? 0 : Math.max(0, ((Math.max(0, S.vessel - 60) / 110) + S.flags.brainTolerance * 0.1 + (c.sleepRiskAdd || 0)) * S.rank.deathMult);
+      if (S.flags.shieldNext) { eternalRisk = 0; S.flags.shieldNext = false; multTags.push('永眠ガード発動'); }
+      const willDie = S.rank.lv !== 7 && Math.random() < eternalRisk;
+
+      const fromAge = Math.floor(S.age);
+      S.stress = 0;
+      S.faints++;
+      S.flags.brainTolerance++;
+      if (hasSkill('grow_stomach')) S.stomach = Math.round(S.stomach * 1.25);
+      const newSkills = checkAutoSkills();
+      S.age = fromAge + warpYears;
+      unlockEvoByAge(S.age);
+
+      const ageLoss = calcAgeStomachLoss(warpYears, S.age, S.rank.lv === 7);
+      S.stomach = Math.max(0, S.stomach - ageLoss);
+      if (ageLoss > 0) multTags.push(`加齢で胃袋縮小 -${ageLoss}`);
+
+      addLog(`⚡ 気絶ワープ +${warpYears}年（胃袋縮小 -${ageLoss}）`);
+
+      S.pendingWarp = { fromAge, toAge: S.age, warpYears, multTags, willDie, stomachDead: S.stomach <= 0, newSkills };
+      openWarpModal();
+      return;
+    }
+
+    S.flags.prepMult = 1.0;
+    S.flags.shieldNext = false;
+    S.age += 1;
+    const newSkills = checkAutoSkills();
+    addLog(`${c.icon} ${c.name}完食`);
+    if (S.prompt.type === 'reaper' && S.rank.lv !== 7) return triggerGameOver('死神の前で気絶できず連行された');
+
+    openResultModal({
+      title: `${c.name} 完食!!`,
+      sub: '腹が満たされたが、気絶まではいかなかった！',
+      pills: [
+        ...pills,
+        { text: 'イライラ大幅減', cls: 'good' },
+        { text: `血管ヤバ度 ${finalDmg >= 0 ? '+' : ''}${finalDmg}%`, cls: finalDmg <= 0 ? 'good' : 'bad' }
+      ],
+      skills: newSkills,
+      onClose: () => { if (!checkGameOver()) beginTurn(); }
+    });
+  }
+
+  function openResultModal({ title, sub, pills = [], skills = [], onClose }) {
+    closeAllModals();
+    if (!S) return;
+    S.phase = 'RESULT';
+    $('resTitle').textContent = title;
+    $('resSub').textContent = sub;
+    $('resPills').innerHTML = pills.map(p => `<span class="res-pill ${p.cls || ''}">${p.text}</span>`).join('');
+    $('resSkills').innerHTML = skills.map(sk =>
+      `<div class="skill-pop ${sk.type === 'red' ? 'red' : ''}">ピロン！【${sk.name}】がついた！<br><span style="font-size:10.5px;">${sk.desc}</span></div>`
+    ).join('');
+    pendingNext = onClose;
+    $('modalResult').classList.add('active');
+  }
+
+  function closeResultModal() {
+    if (!S || S.phase !== 'RESULT') return;
+    AUDIO.pop();
+    $('modalResult').classList.remove('active');
+    const fn = pendingNext;
+    pendingNext = null;
+    if (fn) fn();
+  }
+
+  function openEventModal(title, desc, buttons) {
+    closeAllModals();
+    if (!S) return;
+    S.phase = 'EVENT';
+    $('evTitle').textContent = title;
+    $('evDesc').textContent = desc;
+    const box = $('evButtons');
+    box.innerHTML = '';
+    buttons.forEach(b => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = b.primary ? 'btn-primary' : 'btn-secondary';
+      if (b.primary) el.style.fontSize = '15px';
+      el.textContent = b.label;
+      el.addEventListener('click', () => {
+        if (!S || S.phase !== 'EVENT') return;
+        S.phase = 'RESOLVING';
+        AUDIO.pop();
+        $('modalEvent').classList.remove('active');
+        b.fn();
+      });
+      box.appendChild(el);
+    });
+    $('modalEvent').classList.add('active');
+  }
+
+  function openWarpModal() {
+    closeAllModals();
+    if (!S || !S.pendingWarp) return;
+    S.phase = 'FEVER';
+    warpLanded = false;
+    AUDIO.setBGM('fever');
+    AUDIO.warpSweep();
+    shakeApp();
+
+    const w = S.pendingWarp;
+    $('warpCharSvg').innerHTML = buildCharSVG(S.ch, w.toAge, 'faint', false);
+
+    const calLayer = $('warpCalLayer');
+    calLayer.innerHTML = '';
+    for (let i = 0; i < 8; i++) {
+      const d = document.createElement('div');
+      d.className = 'cal-leaf';
+      const ang = (i / 8) * Math.PI * 2;
+      d.style.setProperty('--tx', `${Math.round(Math.cos(ang) * 210)}px`);
+      d.style.setProperty('--ty', `${Math.round(Math.sin(ang) * 320)}px`);
+      d.style.setProperty('--rot', `${(i % 2 ? 1 : -1) * (120 + i * 25)}deg`);
+      d.style.setProperty('--cd', `${(i * 0.14).toFixed(2)}s`);
+      d.textContent = `${(i * 4 + 1) % 31 || 1}`;
+      calLayer.appendChild(d);
+    }
+
+    $('warpDeltaBadge').textContent = `+${w.warpYears}年 ワープ!!`;
+    $('warpFlavor').textContent = w.warpYears >= 12
+      ? `時空が歪むほどの極楽気絶…気づけば${w.warpYears}年が吹き飛んでいた！`
+      : `血糖値スパイクで極楽の冬眠へ…気づけば${w.warpYears}年が経過していた！`;
+    $('warpPills').innerHTML = w.multTags.map(t => `<span class="res-pill mult">${t}</span>`).join('');
+    $('warpSkills').innerHTML = w.newSkills.map(sk =>
+      `<div class="skill-pop ${sk.type === 'red' ? 'red' : ''}">ピロン！【${sk.name}】がついた！</div>`
+    ).join('');
+
+    const rollEl = $('warpAgeRoll');
+    rollEl.classList.remove('landed');
+    rollEl.textContent = `${w.fromAge}歳`;
+    $('warpTapHint').textContent = '▼ タップでスキップ ▼';
+    $('modalWarp').classList.add('active');
+
+    let cur = w.fromAge;
+    let tick = 0;
+    const step = Math.max(1, Math.ceil(w.warpYears / 18));
+    clearInterval(warpInterval);
+    warpInterval = setInterval(() => {
+      tick++;
+      $('warpSeasonCycle').textContent = SEASON_ICONS[tick % 4];
+      AUDIO.flipTick();
+      cur = Math.min(w.toAge, cur + step);
+      rollEl.textContent = `${cur}歳`;
+      if (cur >= w.toAge) landWarp();
+    }, 65);
+  }
+
+  function landWarp() {
+    clearInterval(warpInterval);
+    if (warpLanded || !S || !S.pendingWarp) return;
+    warpLanded = true;
+    const w = S.pendingWarp;
+    const rollEl = $('warpAgeRoll');
+    rollEl.textContent = `${w.toAge}歳`;
+    rollEl.classList.add('landed');
+    $('warpTapHint').textContent = '▼ 画面をタップして目を覚ます ▼';
+    AUDIO.boom();
+  }
+
+  function onTapWarp() {
+    if (!S || S.phase !== 'FEVER' || !S.pendingWarp) return;
+    if (!warpLanded) { landWarp(); return; }
+    $('modalWarp').classList.remove('active');
+    if (S.pendingWarp.willDie) return triggerGameOver('至高のドカ食い気絶から起きず永眠');
+    if (S.pendingWarp.stomachDead) return triggerGameOver('胃袋キャパが枯渇して衰弱');
+    openVoidModal();
+  }
+
+  function openVoidModal() {
+    closeAllModals();
+    if (!S) return;
+    S.phase = 'VOID';
+    AUDIO.stopBGM();
+    AUDIO.chiin();
+
+    $('voidTime').textContent = `虚無の朝 08:0${Math.floor(Math.random() * 9)}・現在 ${Math.floor(S.age)}歳`;
+    renderStage('voidSvg', {
+      ch: S.ch, age: S.age, mode: 'void', isNight: false, seasonIdx: 3,
+      isGod: false, hasHeadband: false, foodIcon: '🥣', isHero: false
+    });
+
+    let u;
+    if (S.flags.spicyToilet) { S.flags.spicyToilet = false; u = URASHIMA_TOILET; }
+    else u = URASHIMA_LIST[Math.floor(Math.random() * URASHIMA_LIST.length)];
+
+    S.stress = Math.max(0, Math.min(99, S.stress + u.stress));
+    S.vessel = Math.max(0, Math.min(99, S.vessel + (S.rank.lv === 7 ? 0 : u.vessel)));
+    if (u.flag === 'fired') S.flags.fired = true;
+    if (u.flag === 'divorceBoost') S.flags.divorceBoost = true;
+
+    const box = $('urashimaBox');
+    box.className = 'urashima-box' + (u.lucky ? ' lucky' : '');
+    box.innerHTML = `${u.title}<br><span style="font-size:11.5px;font-weight:700;">${u.desc}</span>`;
+    addLog(`🌅 虚無の朝：${u.title}`);
+    $('modalVoid').classList.add('active');
+  }
+
+  function closeVoidModal() {
+    if (!S || S.phase !== 'VOID') return;
+    AUDIO.pop();
+    $('modalVoid').classList.remove('active');
+    beginTurn();
+  }
+
+  function checkGameOver() {
+    if (!S) return false;
+    if (S.stress >= 100) { triggerGameOver('イライラが限界を突破し発狂'); return true; }
+    if (S.stomach <= 0) { triggerGameOver('胃袋キャパが枯渇して衰弱'); return true; }
+    if (S.rank.lv !== 7 && S.vessel >= 100) { triggerGameOver('背脂と塩分の蓄積で血管破裂'); return true; }
+    return false;
+  }
+
+  function triggerGameOver(cause) {
+    closeAllModals();
+    if (!S) return;
+    S.phase = 'GAMEOVER';
+    AUDIO.stopBGM();
+    AUDIO.gameover();
+
+    const finalAge = Math.floor(S.age);
+    const sv = loadSave();
+    sv.plays++;
+    if (finalAge > sv.bestAge) sv.bestAge = finalAge;
+    if (!sv.causes.includes(cause)) sv.causes.push(cause);
+    saveStore(sv);
+
+    $('goAge').textContent = `${finalAge}歳`;
+    $('goCause').textContent = cause;
+    $('goMeals').textContent = `${S.meals}食`;
+    $('goFaints').textContent = `${S.faints}回`;
+    $('goIdentity').textContent = S.rank.lv === 7 ? '✨ 食物神 ✨' : S.rank.identity;
+    $('goIdentityBox').className = 'identity-box' + (S.rank.lv === 7 ? ' god' : '');
+    S.lastCause = cause;
+    $('modalGameOver').classList.add('active');
+  }
+
+  function openHistory() {
+    AUDIO.pop();
+    const list = $('historyList');
+    list.innerHTML = (S && S.logs.length)
+      ? S.logs.map(l => `<div class="list-item">${l}</div>`).join('')
+      : '<div class="list-item">まだ履歴がありません</div>';
+    $('modalHistory').classList.add('active');
+  }
+
+  function openCodex() {
+    AUDIO.pop();
+    renderCodex('cards');
+    $('modalCodex').classList.add('active');
+  }
+
+  function renderCodex(tab) {
+    codexTab = tab;
+    document.querySelectorAll('#codexTabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    $('codexFilterRow').style.display = tab === 'cards' ? 'grid' : 'none';
+
+    const sv = loadSave();
+    const list = $('codexList');
+    const cnt = $('codexCounter');
+    list.innerHTML = '';
+
+    if (tab === 'cards') {
+      const target = codexFilter === 'all' ? ALL_CARDS : ALL_CARDS.filter(c => c.cat === codexFilter);
+      const found = target.filter(c => sv.cards.includes(c.id)).length;
+      cnt.textContent = `発見 ${found} / ${target.length}`;
+      list.innerHTML = target.map(c => {
+        const ok = sv.cards.includes(c.id);
+        return `<div class="list-item ${ok ? '' : 'locked'}"><strong>${ok ? `${c.icon} ${c.name}` : '？？？'}</strong></div>`;
+      }).join('');
+    } else if (tab === 'chars') {
+      const found = CHARACTERS.filter(c => sv.chars.includes(c.id)).length;
+      cnt.textContent = `発見 ${found} / ${CHARACTERS.length}`;
+      list.innerHTML = CHARACTERS.map((c, i) => {
+        const ok = sv.chars.includes(c.id);
+        return `<div class="list-item ${ok ? '' : 'locked'}"><strong>${i + 1}. ${ok ? c.name : '？？？'}</strong></div>`;
+      }).join('');
+    } else if (tab === 'evo') {
+      const found = EVOLUTIONS.filter(e => sv.evo.includes(e.id)).length;
+      cnt.textContent = `到達 ${found} / ${EVOLUTIONS.length}`;
+      list.innerHTML = EVOLUTIONS.map(e => {
+        const ok = sv.evo.includes(e.id);
+        return `<div class="list-item ${ok ? (e.minAge >= 150 ? 'god' : '') : 'locked'}"><strong>${ok ? e.name : '？？？'}</strong>${ok ? `<div style="font-size:10.8px;color:var(--muted);">${e.desc}</div>` : ''}</div>`;
+      }).join('');
+    } else if (tab === 'skills') {
+      const found = SKILLS.filter(x => sv.skills.includes(x.id)).length;
+      cnt.textContent = `発見 ${found} / ${SKILLS.length}`;
+      list.innerHTML = SKILLS.map(sk => {
+        const ok = sv.skills.includes(sk.id);
+        return `<div class="list-item ${ok ? '' : 'locked'}"><strong>${ok ? sk.name : '？？？'}</strong>${ok ? `<div style="font-size:10.8px;color:var(--muted);">${sk.desc}</div>` : ''}</div>`;
+      }).join('');
+    } else if (tab === 'buffs') {
+      const found = BUFFS_CODEX.filter(b => sv.buffs.includes(b.id)).length;
+      cnt.textContent = `発見 ${found} / ${BUFFS_CODEX.length}`;
+      list.innerHTML = BUFFS_CODEX.map(b => {
+        const ok = sv.buffs.includes(b.id);
+        return `<div class="list-item ${ok ? '' : 'locked'}"><strong>${ok ? b.name : '？？？'}</strong>${ok ? `<div style="font-size:10.8px;color:var(--muted);">${b.desc}</div>` : ''}</div>`;
+      }).join('');
+    } else {
+      const found = ALL_CAUSES.filter(c => sv.causes.includes(c)).length;
+      cnt.textContent = `発見 ${found} / ${ALL_CAUSES.length}`;
+      list.innerHTML = ALL_CAUSES.map((c, i) => {
+        const ok = sv.causes.includes(c);
+        return `<div class="list-item ${ok ? '' : 'locked'}"><strong>${i + 1}. ${ok ? c : '？？？'}</strong></div>`;
+      }).join('');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const unlockAudioOnce = () => {
+      AUDIO.init();
+      window.removeEventListener('pointerdown', unlockAudioOnce);
+      window.removeEventListener('touchstart', unlockAudioOnce);
+    };
+    window.addEventListener('pointerdown', unlockAudioOnce, { passive: true });
+    window.addEventListener('touchstart', unlockAudioOnce, { passive: true });
+
+    document.querySelectorAll('.mute-btn').forEach(b => b.addEventListener('click', toggleMute));
+    $('btnTitleStart')?.addEventListener('click', onClickTitleStart);
+    $('btnOpenHowto')?.addEventListener('click', () => openHowto(true));
+    $('btnOpenCodexTitle')?.addEventListener('click', openCodex);
+    $('btnOpenCodexPlay')?.addEventListener('click', openCodex);
+    $('btnOpenHistory')?.addEventListener('click', openHistory);
+    $('btnHowtoStart')?.addEventListener('click', startGame);
+    $('btnHowtoBack')?.addEventListener('click', goTitle);
+
+    $('modalResult')?.addEventListener('click', closeResultModal);
+    $('btnExtraNo')?.addEventListener('click', () => resolveExtra(false));
+    $('btnExtraYes')?.addEventListener('click', () => resolveExtra(true));
+    $('modalWarp')?.addEventListener('click', onTapWarp);
+    $('btnCloseVoid')?.addEventListener('click', closeVoidModal);
+
+    $('btnRetry')?.addEventListener('click', startGame);
+    $('btnGoTitle')?.addEventListener('click', goTitle);
+    $('btnShareCopy')?.addEventListener('click', () => {
+      if (!S) return;
+      copyText(`【ドカ食い気絶サバイバル】享年${Math.floor(S.age)}歳 / 死因：${S.lastCause} / 個体：${S.rank.identity} / 気絶${S.faints}回\nhttps://toi1989.github.io/dokagui-survival/\n#ドカ食い気絶サバイバル`, '戦績をコピーしました！');
+    });
+
+    const closeSub = id => { AUDIO.pop(); $(id)?.classList.remove('active'); };
+    $('btnCloseHistoryX')?.addEventListener('click', () => closeSub('modalHistory'));
+    $('btnCloseHistory')?.addEventListener('click', () => closeSub('modalHistory'));
+    $('modalHistory')?.addEventListener('click', e => { if (e.target === $('modalHistory')) closeSub('modalHistory'); });
+
+    $('btnCloseCodexX')?.addEventListener('click', () => closeSub('modalCodex'));
+    $('btnCloseCodex')?.addEventListener('click', () => closeSub('modalCodex'));
+    $('modalCodex')?.addEventListener('click', e => { if (e.target === $('modalCodex')) closeSub('modalCodex'); });
+
+    $('btnOpenPrivacy')?.addEventListener('click', () => { AUDIO.pop(); $('modalPrivacy')?.classList.add('active'); });
+    $('btnClosePrivacyX')?.addEventListener('click', () => closeSub('modalPrivacy'));
+    $('btnClosePrivacy')?.addEventListener('click', () => closeSub('modalPrivacy'));
+    $('modalPrivacy')?.addEventListener('click', e => { if (e.target === $('modalPrivacy')) closeSub('modalPrivacy'); });
+
+    document.querySelectorAll('#codexTabs .tab-btn').forEach(b => {
+      b.addEventListener('click', () => { AUDIO.pop(); renderCodex(b.dataset.tab); });
+    });
+    document.querySelectorAll('#codexFilterRow .filter-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        AUDIO.pop();
+        codexFilter = b.dataset.flt;
+        document.querySelectorAll('#codexFilterRow .filter-btn').forEach(x => x.classList.toggle('active', x.dataset.flt === codexFilter));
+        renderCodex('cards');
+      });
+    });
+
+    initAdSlots();
+    renderTitle();
+    showScreen('title');
+  });
+})();
+</script>
+</body>
+</html>
